@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Люмен — локальный ИИ для Windows</title>
+  <meta name="description" content="Люмен — бесплатный локальный ИИ-ассистент для Windows. Память, база знаний, четыре режима моделей и ответы без облака. Скачать ZIP.">
+  <meta name="theme-color" content="#06070c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Люмен — локальный ИИ для Windows">
+  <meta property="og:description" content="Помнит тебя, читает твои документы и работает офлайн. Бесплатно, без регистрации и подписок.">
+  <meta property="og:image" content="assets/lumen-welcome.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2354d6e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Segoe UI,Arial' font-size='34' font-weight='700' text-anchor='middle' fill='%23090a10'%3E%D0%9B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Люмен — на главную">
+        <span class="brand-mark">Л</span>
+        <span class="brand-copy"><strong>Люмен</strong><em>локальный ИИ</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#brain">Мозг</a>
+        <a href="#install">Установка</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-small" href="downloads/lumen-chat-1.0.0-win64.zip" download>Скачать</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span>Локальный ИИ для Windows</p>
+          <h1>Твой ИИ.<br><span class="grad">Только твой.</span></h1>
+          <p class="lead">Люмен помнит тебя, читает твои документы и отвечает без облака, аккаунта и подписки. Всё работает на твоём компьютере.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="downloads/lumen-chat-1.0.0-win64.zip" download>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Скачать для Windows
+              <span class="btn-sub">ZIP · 33 КБ</span>
+            </a>
+            <a class="btn btn-ghost" href="#install">Как установить</a>
+          </div>
+
+          <p class="hero-note"><span>Бесплатно</span><span>Без регистрации</span><span>Node.js + Ollama</span></p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="app-frame">
+            <div class="app-top">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="app-url">127.0.0.1:8777</span>
+            </div>
+            <img src="assets/lumen-welcome.jpg" alt="Интерфейс Люмена: список чатов, выбор модели, подсказки и поле ввода" width="1400" height="900">
+          </div>
+          <div class="float-chip chip-a"><strong>Память</strong><span>знает контекст</span></div>
+          <div class="float-chip chip-b"><span class="chip-dot"></span>Работает офлайн</div>
+        </div>
+      </div>
+
+      <div class="container local-strip" aria-label="Локальный стек">
+        <span>ollama</span>
+        <span>qwen2.5:3b</span>
+        <span>qwen2.5-coder:3b</span>
+        <span>bge-m3</span>
+        <span class="local-end">127.0.0.1</span>
+      </div>
+    </section>
+
+    <section class="proof" aria-label="Коротко о приложении">
+      <div class="container proof-grid">
+        <div><strong>0 ₽</strong><span>без подписок</span></div>
+        <div><strong>4</strong><span>режима моделей</span></div>
+        <div><strong>500</strong><span>сообщений в минуту</span></div>
+        <div><strong>0</strong><span>запросов в облако</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Возможности</p>
+          <h2>Не просто чат. Личный ассистент.</h2>
+          <p>Память, документы и четыре режима моделей — в одном приложении. Без аккаунтов, телеметрии и облачных биллингов.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature feature-wide reveal">
+            <div>
+              <span class="feature-num">01</span>
+              <h3>Помнит, что важно</h3>
+              <p>Имя, привычки, текущие проекты. Факты из «Памяти» подмешиваются в каждый ответ — не нужно повторять контекст заново.</p>
+            </div>
+            <div class="memory-demo" aria-label="Пример работы памяти">
+              <div class="demo-top"><span>Память</span><em>пример</em></div>
+              <div class="memory-row">
+                <span class="memory-label">Запомнил</span>
+                <p>Любимый напиток — зелёный чай</p>
+              </div>
+              <div class="memory-link" aria-hidden="true">↓</div>
+              <div class="memory-row answer">
+                <span class="memory-label">Ответ</span>
+                <p>Твой любимый напиток — зелёный чай.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature-num">02</span>
+            <h3>Читает твои документы</h3>
+            <p>Загрузи заметки, договоры или таблицы. Люмен найдёт ответ по смыслу и покажет, из какого файла он взялся.</p>
+            <div class="doc-demo" aria-hidden="true">
+              <div class="doc-file">
+                <div class="doc-file-top"><span class="doc-file-icon"></span>заметки.md</div>
+                <span class="doc-line w85"></span>
+                <span class="doc-line w62"></span>
+                <span class="doc-line accent w74"></span>
+                <span class="doc-line w48"></span>
+              </div>
+              <div class="doc-query">Найди: «когда запускается проект?»</div>
+            </div>
+            <div class="source-demo">
+              <span class="source-label">Источники</span>
+              <span class="source-chip"><span class="file-dot"></span>проект-маяк.txt</span>
+              <em>пример</em>
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature-num">03</span>
+            <h3>Четыре режима</h3>
+            <p>Переключай модель под задачу: повседневные вопросы, анализ или программирование.</p>
+            <ul class="model-list">
+              <li><span class="model-dot"></span><div><strong>Люмен Флэш</strong><span>быстрые ответы</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Люмен Про</strong><span>универсальные задачи</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Люмен Глубина</strong><span>анализ и рассуждения</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Люмен Код</strong><span>код и отладка</span></div></li>
+            </ul>
+            <p class="model-note">Флэш, Про и Глубина работают на Qwen2.5 3B; Код — на Qwen2.5 Coder 3B.</p>
+          </article>
+
+          <article class="feature feature-wide reveal">
+            <div>
+              <span class="feature-num">04</span>
+              <h3>Живёт на твоём компьютере</h3>
+              <p>Сервер слушает только <code>127.0.0.1</code>. Чаты, память и документы лежат в JSON-файлах рядом с приложением. Нет аккаунта, телеметрии и облака.</p>
+            </div>
+            <div class="local-diagram">
+              <div class="diagram-flow">
+                <span class="diagram-node">Браузер</span>
+                <span class="diagram-arrow">→</span>
+                <span class="diagram-node accent">Люмен</span>
+                <span class="diagram-arrow">→</span>
+                <span class="diagram-node">Ollama</span>
+              </div>
+              <div class="diagram-note"><span class="lock-dot"></span>Всё на одном компьютере</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="brain" id="brain">
+      <div class="container brain-inner">
+        <div class="brain-copy reveal">
+          <p class="kicker">Мозг Люмена</p>
+          <h2>Характер, память и знания — в одном окне</h2>
+          <ul class="brain-list">
+            <li><strong>Характер</strong><span>Опиши стиль и правила — Люмен применит их сразу, без перезапуска.</span></li>
+            <li><strong>Память</strong><span>Добавь факты о себе, которые важны в любом разговоре.</span></li>
+            <li><strong>Знания</strong><span>Загрузи .txt, .md, .csv или .json — ответы будут со ссылкой на источник.</span></li>
+          </ul>
+        </div>
+        <figure class="brain-shot reveal">
+          <img src="assets/lumen-brain.jpg" alt="Панель «Мозг Люмена» с вкладками Характер, Память и Знания" width="800" height="700" loading="lazy" decoding="async">
+          <figcaption>Панель «Мозг Люмена»: три вкладки, всё локально</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section install" id="install">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Установка</p>
+          <h2>Запуск за три шага</h2>
+          <p>Нужны Node.js и Ollama. Модели скачиваются один раз — дальше приложение работает офлайн.</p>
+        </div>
+
+        <div class="install-grid">
+          <ol class="steps">
+            <li class="reveal">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Поставь Node.js и Ollama</h3>
+                <p>Скачай LTS-версию Node.js и приложение Ollama для Windows. После установки запусти Ollama.</p>
+                <div class="step-links">
+                  <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">nodejs.org</a>
+                  <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">ollama.com</a>
+                </div>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Запусти setup.bat</h3>
+                <p>Распакуй архив и запусти скрипт. Он проверит зависимости и скачает модели: около 5 ГБ.</p>
+                <code class="inline-code">setup.bat</code>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Открой Люмена</h3>
+                <p>Запусти <code>start.bat</code> — сервер поднимется и браузер откроет локальный адрес.</p>
+                <code class="inline-code">http://127.0.0.1:8777</code>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="requirements reveal">
+            <h3>Что понадобится</h3>
+            <dl>
+              <div><dt>Система</dt><dd>Windows 10/11</dd></div>
+              <div><dt>Память</dt><dd>8 ГБ минимум, 16 ГБ комфортно</dd></div>
+              <div><dt>Диск</dt><dd>около 6 ГБ на модели</dd></div>
+              <div><dt>Интернет</dt><dd>только при первой установке</dd></div>
+              <div><dt>Стоимость</dt><dd>0 ₽</dd></div>
+            </dl>
+            <p class="small">Модели можно заменить на другие в <code>config.json</code>.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="download-copy">
+            <p class="kicker">Версия 1.0.0</p>
+            <h2>Скачай Люмена</h2>
+            <p>ZIP с приложением и исходным кодом. Модели скачиваются при первом запуске — это около 5 ГБ.</p>
+            <ul class="download-points">
+              <li>Windows 10/11</li>
+              <li>Node.js 18+</li>
+              <li>Ollama</li>
+            </ul>
+          </div>
+          <div class="download-action">
+            <a class="btn btn-primary btn-large" href="downloads/lumen-chat-1.0.0-win64.zip" download>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Скачать для Windows
+              <span class="btn-sub">ZIP · 33 КБ</span>
+            </a>
+            <div class="hash-row">
+              <span>SHA-256</span>
+              <code data-hash="32EA4D388E4F6D40516D4CDA8387475C060FC951D78AC614A4686B40852EB974">32EA4D38…EB974</code>
+              <button id="copyHash" type="button">Копировать</button>
+            </div>
+            <p class="download-note">Пароля нет. Распакуй архив и запусти <code>setup.bat</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-inner">
+        <div class="section-head reveal">
+          <p class="kicker">Вопросы</p>
+          <h2>Коротко о главном</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details>
+            <summary>Это действительно бесплатно?<span></span></summary>
+            <p>Да. Приложение, Node.js, Ollama и модели Qwen2.5 бесплатны. Нет подписки, регистрации и обязательного API-ключа.</p>
+          </details>
+          <details>
+            <summary>Нужен ли интернет?<span></span></summary>
+            <p>Только для установки Node.js и Ollama и для скачивания моделей при первом запуске. После этого Люмен работает офлайн.</p>
+          </details>
+          <details>
+            <summary>Куда уходят мои данные?<span></span></summary>
+            <p>Никуда. Сервер доступен только на <code>127.0.0.1</code>, история хранится в <code>data.json</code>, память и документы — в <code>brain.json</code>. Удаление этих файлов очищает данные.</p>
+          </details>
+          <details>
+            <summary>Какая модель используется?<span></span></summary>
+            <p>Qwen2.5 3B для повседневных задач и Qwen2.5 Coder 3B для кода. Поиск по документам использует эмбеддинги bge-m3. Модели можно заменить через <code>config.json</code>.</p>
+          </details>
+          <details>
+            <summary>Можно подключить OpenAI или другой API?<span></span></summary>
+            <p>Да, приложение поддерживает любой OpenAI-совместимый API. Но тогда запросы будут уходить в облако и может понадобиться оплата провайдеру.</p>
+          </details>
+          <details>
+            <summary>Почему архив всего 33 КБ?<span></span></summary>
+            <p>Внутри — код приложения, а не веса моделей. Модели около 5 ГБ скачивает <code>setup.bat</code> при первом запуске.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Люмен — наверх">
+          <span class="brand-mark">Л</span>
+          <span class="brand-copy"><strong>Люмен</strong><em>локальный ИИ</em></span>
+        </a>
+        <p>Ассистент для Windows с памятью, базой знаний и ответами без облака.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Возможности</a>
+        <a href="#brain">Мозг</a>
+        <a href="#install">Установка</a>
+        <a href="#download">Скачать</a>
+      </div>
+      <div class="footer-meta">
+        <p>Node.js · Ollama · Qwen2.5</p>
+        <p>© <span id="year">2026</span> Люмен</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
