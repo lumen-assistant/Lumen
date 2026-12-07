@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Люмен — локальный ИИ для Windows">
   <meta property="og:description" content="Помнит тебя, читает твои документы и работает офлайн. Бесплатно, без регистрации и подписок.">
-  <meta property="og:image" content="assets/lumen-welcome.jpg">
+  <meta property="og:image" content="lumen-welcome.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2354d6e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Segoe UI,Arial' font-size='34' font-weight='700' text-anchor='middle' fill='%23090a10'%3E%D0%9B%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -25,8 +25,9 @@
       <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
         <a href="#features">Возможности</a>
         <a href="#brain">Мозг</a>
-        <a href="#install">Установка</a>
-        <a href="#faq">Вопросы</a>
+          <a href="#install">Установка</a>
+          <a href="#mobile">Телефон</a>
+          <a href="#faq">Вопросы</a>
       </nav>
 
       <div class="nav-actions">
@@ -44,7 +45,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="pulse"></span>Локальный ИИ для Windows</p>
           <h1>Твой ИИ.<br><span class="grad">Только твой.</span></h1>
-          <p class="lead">Люмен помнит тебя, читает твои документы и отвечает без облака, аккаунта и подписки. Всё работает на твоём компьютере.</p>
+          <p class="lead">Люмен помнит тебя, читает документы, понимает фото и отвечает без облака, аккаунта и подписки. Всё работает на твоём компьютере.</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary btn-large" href="https://github.com/danyshag222-png/Lumen/releases/latest/download/Lumen-Setup-1.0.0.exe" download>
@@ -64,7 +65,7 @@
               <span class="dot"></span><span class="dot"></span><span class="dot"></span>
               <span class="app-url">127.0.0.1:8777</span>
             </div>
-            <img src="assets/lumen-welcome.jpg" alt="Интерфейс Люмена: список чатов, выбор модели, подсказки и поле ввода" width="1400" height="900">
+            <img src="lumen-welcome.jpg" alt="Интерфейс Люмена: список чатов, выбор модели, подсказки и поле ввода" width="1400" height="900">
           </div>
           <div class="float-chip chip-a"><strong>Память</strong><span>знает контекст</span></div>
           <div class="float-chip chip-b"><span class="chip-dot"></span>Работает офлайн</div>
@@ -76,6 +77,7 @@
         <span>qwen2.5:3b</span>
         <span>qwen2.5-coder:3b</span>
         <span>bge-m3</span>
+        <span>qwen2.5vl:3b</span>
         <span class="local-end">127.0.0.1</span>
       </div>
     </section>
@@ -83,7 +85,7 @@
     <section class="proof" aria-label="Коротко о приложении">
       <div class="container proof-grid">
         <div><strong>0 ₽</strong><span>без подписок</span></div>
-        <div><strong>4</strong><span>режима моделей</span></div>
+        <div><strong>5</strong><span>режимов моделей</span></div>
         <div><strong>500</strong><span>сообщений в минуту</span></div>
         <div><strong>0</strong><span>запросов в облако</span></div>
       </div>
@@ -141,22 +143,23 @@
 
           <article class="feature reveal">
             <span class="feature-num">03</span>
-            <h3>Четыре режима</h3>
-            <p>Переключай модель под задачу: повседневные вопросы, анализ или программирование.</p>
+            <h3>Пять режимов</h3>
+            <p>Переключай модель под задачу: повседневные вопросы, анализ, программирование или работа с фото.</p>
             <ul class="model-list">
               <li><span class="model-dot"></span><div><strong>Люмен Флэш</strong><span>быстрые ответы</span></div></li>
               <li><span class="model-dot"></span><div><strong>Люмен Про</strong><span>универсальные задачи</span></div></li>
               <li><span class="model-dot"></span><div><strong>Люмен Глубина</strong><span>анализ и рассуждения</span></div></li>
               <li><span class="model-dot"></span><div><strong>Люмен Код</strong><span>код и отладка</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Люмен Зрение</strong><span>фото и скриншоты</span></div></li>
             </ul>
-            <p class="model-note">Флэш, Про и Глубина работают на Qwen2.5 3B; Код — на Qwen2.5 Coder 3B.</p>
+            <p class="model-note">Флэш, Про и Глубина работают на Qwen2.5 3B; Код — на Qwen2.5 Coder 3B; Зрение — на Qwen2.5-VL 3B.</p>
           </article>
 
           <article class="feature feature-wide reveal">
             <div>
               <span class="feature-num">04</span>
               <h3>Живёт на твоём компьютере</h3>
-              <p>Сервер слушает только <code>127.0.0.1</code>. Чаты, память и документы лежат в JSON-файлах рядом с приложением. Нет аккаунта, телеметрии и облака.</p>
+              <p>Сервер работает на твоём компьютере. Чаты, память и документы лежат в JSON-файлах рядом с приложением. Нет аккаунта, телеметрии и облака; с телефона — только в домашней Wi-Fi.</p>
             </div>
             <div class="local-diagram">
               <div class="diagram-flow">
@@ -168,6 +171,15 @@
               </div>
               <div class="diagram-note"><span class="lock-dot"></span>Всё на одном компьютере</div>
             </div>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature-num">05</span>
+            <h3>Понимает фото</h3>
+            <p>Прикрепи фотографию или скриншот — Люмен рассмотрит изображение и ответит по нему. Работает и с телефона.</p>
+            <figure class="photo-demo">
+              <img src="lumen-mobile.png" alt="Чат Люмена с прикреплённым фото" width="390" height="844">
+            </figure>
           </article>
         </div>
       </div>
@@ -185,7 +197,7 @@
           </ul>
         </div>
         <figure class="brain-shot">
-          <img src="assets/lumen-brain.jpg?v=2" alt="Панель «Мозг Люмена» с вкладками Характер, Память и Знания" width="800" height="700" decoding="async">
+          <img src="lumen-brain.jpg?v=2" alt="Панель «Мозг Люмена» с вкладками Характер, Память и Знания" width="800" height="700" decoding="async">
           <figcaption>Панель «Мозг Люмена»: три вкладки, всё локально</figcaption>
         </figure>
       </div>
@@ -222,7 +234,7 @@
               <span class="step-num">03</span>
               <div>
                 <h3>Открой Люмена</h3>
-                <p>При первом запуске Люмен проверит Ollama и предложит скачать модели — около 5 ГБ. Дальше всё работает офлайн.</p>
+                <p>При первом запуске Люмен проверит Ollama и предложит скачать модели — около 8 ГБ. Дальше всё работает офлайн.</p>
               </div>
             </li>
           </ol>
@@ -232,7 +244,7 @@
             <dl>
               <div><dt>Система</dt><dd>Windows 10/11</dd></div>
               <div><dt>Память</dt><dd>8 ГБ минимум, 16 ГБ комфортно</dd></div>
-              <div><dt>Диск</dt><dd>около 6 ГБ на модели</dd></div>
+              <div><dt>Диск</dt><dd>около 9 ГБ на модели</dd></div>
               <div><dt>Интернет</dt><dd>только при первой установке</dd></div>
               <div><dt>Стоимость</dt><dd>0 ₽</dd></div>
             </dl>
@@ -242,18 +254,44 @@
       </div>
     </section>
 
+    <section class="section mobile" id="mobile">
+      <div class="container mobile-inner">
+        <div class="mobile-copy reveal">
+          <p class="kicker">С телефона</p>
+          <h2>Веб-версия для телефона</h2>
+          <p>Тот же Люмен открывается в браузере телефона — без магазина приложений. Компьютер и телефон должны быть в одной Wi-Fi сети.</p>
+          <ol class="mobile-steps">
+            <li><strong>Установи Люмена на компьютер</strong><span>Приложение запустит локальный сервер и модели.</span></li>
+            <li><strong>Открой «С телефона»</strong><span>В приложении появится адрес вида <code>192.168.1.10:8777</code>.</span></li>
+            <li><strong>Введи адрес в браузере</strong><span>И добавь страницу на главный экран — будет как приложение.</span></li>
+          </ol>
+          <p class="mobile-note">Это не облако: сообщения и фото обрабатываются на твоём компьютере. Из интернета доступ не открывается.</p>
+          <a class="btn btn-primary" href="#download">Скачать для компьютера</a>
+        </div>
+        <figure class="phone-mock reveal">
+          <div class="phone-screen">
+            <img src="lumen-mobile.png" alt="Люмен на телефоне: чат с фотографией" width="390" height="844">
+          </div>
+          <figcaption>Мобильный браузер · без установки</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="download" id="download">
       <div class="container">
         <div class="download-card reveal">
           <div class="download-copy">
             <p class="kicker">Версия 1.0.0</p>
             <h2>Скачай Люмена</h2>
-            <p>Установщик для Windows. Модели скачиваются при первом запуске — это около 5 ГБ.</p>
+            <p>Установщик для Windows. Модели скачиваются при первом запуске — это около 8 ГБ.</p>
             <ul class="download-points">
               <li>Windows 10/11</li>
               <li>116 МБ</li>
               <li>Ollama</li>
             </ul>
+            <figure class="download-shot">
+              <img src="lumen-welcome.jpg" alt="Интерфейс Люмена на компьютере" width="1400" height="900">
+            </figure>
           </div>
           <div class="download-action">
             <a class="btn btn-primary btn-large" href="https://github.com/danyshag222-png/Lumen/releases/latest/download/Lumen-Setup-1.0.0.exe" download>
@@ -263,7 +301,7 @@
             </a>
             <div class="hash-row">
               <span>SHA-256</span>
-              <code data-hash="1D997C1BA067AFBC5BF30F851F4A39F3C6D456F2006B21E8EC5E9E09DDCA9650">1D997C1B…A9650</code>
+              <code data-hash="E205F95FB47BDFC723590B4D54D5B4ABDD23BF36925FFB71805AA754908478AF">E205F95F…478AF</code>
               <button id="copyHash" type="button">Копировать</button>
             </div>
             <p class="download-note">Пароля нет. Запусти установщик и следуй подсказкам.</p>
@@ -289,12 +327,20 @@
             <p>Только для установки Ollama и скачивания моделей при первом запуске. После этого Люмен работает офлайн.</p>
           </details>
           <details>
+            <summary>Можно пользоваться с телефона?<span></span></summary>
+            <p>Да, по домашней Wi-Fi. Открой в приложении «С телефона» адрес и введи его в браузере. Это веб-версия — из магазина приложений ничего скачивать не нужно.</p>
+          </details>
+          <details>
+            <summary>Есть ли APK для Android?<span></span></summary>
+            <p>Нет. Мобильная версия — обычная веб-страница, которая открывается с твоего компьютера по Wi-Fi. Так фото и модели остаются локальными, а не уходят в чужое облако.</p>
+          </details>
+          <details>
             <summary>Куда уходят мои данные?<span></span></summary>
             <p>Никуда. Сервер доступен только на <code>127.0.0.1</code>, история хранится в <code>data.json</code>, память и документы — в <code>brain.json</code>. Удаление этих файлов очищает данные.</p>
           </details>
           <details>
             <summary>Какая модель используется?<span></span></summary>
-            <p>Qwen2.5 3B для повседневных задач и Qwen2.5 Coder 3B для кода. Поиск по документам использует эмбеддинги bge-m3. Модели можно заменить через <code>config.json</code>.</p>
+            <p>Qwen2.5 3B для повседневных задач, Qwen2.5 Coder 3B для кода и Qwen2.5-VL 3B для фото и скриншотов. Поиск по документам использует эмбеддинги bge-m3. Модели можно заменить через <code>config.json</code>.</p>
           </details>
           <details>
             <summary>Можно подключить OpenAI или другой API?<span></span></summary>
@@ -302,7 +348,7 @@
           </details>
           <details>
             <summary>Почему установщик весит 116 МБ?<span></span></summary>
-            <p>Внутри — приложение вместе со средой Electron. Весов моделей там нет: около 5 ГБ Люмен скачивает сам при первом запуске.</p>
+            <p>Внутри — приложение вместе со средой Electron. Весов моделей там нет: около 8 ГБ Люмен скачивает сам при первом запуске.</p>
           </details>
         </div>
       </div>
@@ -322,6 +368,7 @@
         <a href="#features">Возможности</a>
         <a href="#brain">Мозг</a>
         <a href="#install">Установка</a>
+        <a href="#mobile">Телефон</a>
         <a href="#download">Скачать</a>
       </div>
       <div class="footer-meta">
