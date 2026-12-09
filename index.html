@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -26,7 +26,6 @@
         <a href="#features">Возможности</a>
         <a href="#brain">Мозг</a>
           <a href="#install">Установка</a>
-          <a href="#web">Веб-версия</a>
           <a href="#faq">Вопросы</a>
       </nav>
 
@@ -176,7 +175,7 @@
           <article class="feature reveal">
             <span class="feature-num">05</span>
             <h3>Понимает фото</h3>
-            <p>Прикрепи фотографию или скриншот — Люмен рассмотрит изображение и ответит по нему. Работает и в веб-версии.</p>
+            <p>Прикрепи фотографию или скриншот — Люмен рассмотрит изображение и ответит по нему.</p>
             <figure class="photo-demo">
               <img src="lumen-mobile.png" alt="Чат Люмена с прикреплённым фото" width="390" height="844">
             </figure>
@@ -254,32 +253,6 @@
       </div>
     </section>
 
-    <section class="section mobile" id="web">
-      <div class="container mobile-inner">
-        <div class="mobile-copy reveal">
-          <p class="kicker">Веб-версия</p>
-          <h2>Люмен на телефоне — без компьютера</h2>
-          <p>Открой веб-версию в браузере и подключи свой API-ключ. Работает на Android и iPhone, устанавливать ничего не нужно.</p>
-          <ol class="mobile-steps">
-            <li><strong>Открой веб-версию</strong><span>Нажми «Открыть» — страница запустится в браузере телефона.</span></li>
-            <li><strong>Вставь API-ключ</strong><span>Base URL, ключ и модель. Ключ хранится только в твоём браузере.</span></li>
-            <li><strong>Добавь на главный экран</strong><span>Будет открываться как приложение, без магазина.</span></li>
-          </ol>
-          <p class="mobile-note">Нужен ключ OpenAI-совместимого сервиса. Запросы идут напрямую в выбранный сервис, компьютер не нужен.</p>
-          <div class="web-actions">
-            <a class="btn btn-primary" href="web.html">Открыть веб-версию</a>
-            <a class="btn btn-ghost" href="lumen-web-1.0.0.zip" download>Скачать ZIP</a>
-          </div>
-        </div>
-        <figure class="phone-mock reveal">
-          <div class="phone-screen">
-            <img src="lumen-mobile.png" alt="Люмен на телефоне: чат с фотографией" width="390" height="844">
-          </div>
-          <figcaption>Браузер · без установки</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section class="download" id="download">
       <div class="container">
         <div class="download-card reveal">
@@ -330,18 +303,6 @@
             <p>Только для установки Ollama и скачивания моделей при первом запуске. После этого Люмен работает офлайн.</p>
           </details>
           <details>
-            <summary>Как работает веб-версия?<span></span></summary>
-            <p>Открываешь страницу в браузере телефона и вставляешь API-ключ. Компьютер не нужен, но нужен интернет и ключ OpenAI-совместимого сервиса.</p>
-          </details>
-          <details>
-            <summary>Веб-версия бесплатная?<span></span></summary>
-            <p>Сам сайт бесплатный. Провайдер модели может брать оплату за запросы — это зависит от сервиса и тарифа.</p>
-          </details>
-          <details>
-            <summary>Почему нет APK?<span></span></summary>
-            <p>APK без компьютера должен содержать модель или ключ к облаку. Полноценный Qwen 3B на телефоне требует 8 ГБ ОЗУ и отдельной сборки; веб-версия работает уже сейчас.</p>
-          </details>
-          <details>
             <summary>Куда уходят мои данные?<span></span></summary>
             <p>Никуда. Сервер доступен только на <code>127.0.0.1</code>, история хранится в <code>data.json</code>, память и документы — в <code>brain.json</code>. Удаление этих файлов очищает данные.</p>
           </details>
@@ -375,7 +336,6 @@
         <a href="#features">Возможности</a>
         <a href="#brain">Мозг</a>
         <a href="#install">Установка</a>
-        <a href="#web">Веб-версия</a>
         <a href="#download">Скачать</a>
       </div>
       <div class="footer-meta">
