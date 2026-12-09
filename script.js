@@ -45,19 +45,23 @@ function updateHeader() {
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 
-const hashCode = document.querySelector('[data-hash]');
-const copyHash = document.getElementById('copyHash');
+document.querySelectorAll('.hash-row').forEach((row) => {
+  const button = row.querySelector('button');
+  const code = row.querySelector('[data-hash]');
+  if (!button || !code) return;
 
-copyHash.addEventListener('click', async () => {
-  const value = hashCode.dataset.hash || '';
-  try {
-    await navigator.clipboard.writeText(value);
-    copyHash.textContent = 'Скопировано';
-    showToast('SHA-256 скопирован');
-    setTimeout(() => { copyHash.textContent = 'Копировать'; }, 1800);
-  } catch {
-    window.prompt('Скопируйте SHA-256:', value);
-  }
+  button.addEventListener('click', async () => {
+    const value = code.dataset.hash || '';
+    const label = button.textContent;
+    try {
+      await navigator.clipboard.writeText(value);
+      button.textContent = 'Скопировано';
+      showToast('SHA-256 скопирован');
+      setTimeout(() => { button.textContent = label; }, 1800);
+    } catch {
+      window.prompt('Скопируйте SHA-256:', value);
+    }
+  });
 });
 
 document.getElementById('year').textContent = String(new Date().getFullYear());

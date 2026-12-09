@@ -259,10 +259,10 @@
           <div class="download-copy">
             <p class="kicker">Версия 1.0.0</p>
             <h2>Скачай Люмена</h2>
-            <p>Установщик для Windows. Модели скачиваются при первом запуске — это около 8 ГБ.</p>
+            <p>Установщик для Windows и AppImage для Linux. Модели скачиваются при первом запуске — это около 8 ГБ.</p>
             <ul class="download-points">
               <li>Windows 10/11</li>
-              <li>116 МБ</li>
+              <li>Linux · AppImage</li>
               <li>Ollama</li>
             </ul>
             <figure class="download-shot">
@@ -278,9 +278,24 @@
             <div class="hash-row">
               <span>SHA-256</span>
               <code data-hash="FF599804A6BD27AD2EE92BEFFAA1B432737BCE739B8343E4099E982FAA9D39E0">FF599804…D39E0</code>
-              <button id="copyHash" type="button">Копировать</button>
+              <button type="button">Копировать</button>
             </div>
             <p class="download-note">Пароля нет. Запусти установщик и следуй подсказкам.</p>
+
+            <div class="linux-block">
+              <p class="kicker">Linux · AppImage</p>
+              <a class="btn btn-ghost btn-large" href="https://github.com/lumen-assistant/Lumen/releases/latest/download/Lumen-1.0.0-x86_64.AppImage" download>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Скачать для Linux
+                <span class="btn-sub">AppImage · 129 МБ</span>
+              </a>
+              <div class="hash-row">
+                <span>SHA-256</span>
+                <code data-hash="0750FB1C9C4B41A9D7B27309A5C55782260DB4491AC008FE6BC9E2D7807D56FB">0750FB1C…D56FB</code>
+                <button type="button">Копировать</button>
+              </div>
+              <p class="download-note">Сделай файл исполняемым (<code>chmod +x Lumen-1.0.0-x86_64.AppImage</code>) и запусти. Нужен Ollama для Linux.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -301,6 +316,10 @@
           <details>
             <summary>Нужен ли интернет?<span></span></summary>
             <p>Только для установки Ollama и скачивания моделей при первом запуске. После этого Люмен работает офлайн.</p>
+          </details>
+          <details>
+            <summary>Есть ли версия для Linux?<span></span></summary>
+            <p>Да. Скачай AppImage для x86-64, сделай файл исполняемым (<code>chmod +x Lumen-1.0.0-x86_64.AppImage</code>) и запусти. Ollama и модели ставятся так же, как на Windows.</p>
           </details>
           <details>
             <summary>Куда уходят мои данные?<span></span></summary>

@@ -1261,6 +1261,24 @@ code {
   text-align: center;
 }
 
+.linux-block {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.linux-block .kicker {
+  margin: 0 0 10px;
+}
+
+.linux-block code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #b9b3e6;
+  font-size: 10px;
+}
+
 /* ---------- FAQ ---------- */
 
 .faq {
