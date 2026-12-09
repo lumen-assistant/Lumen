@@ -1,0 +1,605 @@
+<!DOCTYPE html>﻿
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Люмен — веб-версия</title>
+  <meta name="description" content="Люмен в браузере: подключи свой API-ключ и общайся с ИИ с телефона или компьютера.">
+  <meta name="theme-color" content="#07080c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Люмен">
+  <link rel="icon" href="data:,">
+  <style>:root {
+  --bg: #06070c;
+  --panel: #0b0d16;
+  --panel-2: #101320;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #eef0ff;
+  --muted: #9aa0b8;
+  --muted-2: #6f748c;
+  --accent: #7c6cff;
+  --accent-2: #54d6e8;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(900px 500px at 80% -10%, rgba(124, 108, 255, 0.16), transparent 60%), var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 980px;
+  margin: 0 auto;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  background: rgba(6, 7, 12, 0.7);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-mark {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #080a12; font-weight: 800;
+}
+.brand-copy { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-copy strong { font-size: 15px; }
+.brand-copy em { color: var(--muted-2); font-size: 10px; font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.status { color: var(--muted-2); font-size: 10.5px; }
+.status.ok { color: #34d399; }
+.icon-btn {
+  width: 36px; height: 36px; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); border-radius: 10px;
+  background: transparent; color: var(--muted); font-size: 17px;
+}
+.icon-btn:hover { color: var(--text); border-color: rgba(124, 108, 255, 0.5); }
+
+.messages { flex: 1; overflow-y: auto; padding: 26px 20px 10px; }
+.welcome { max-width: 640px; margin: 8vh auto 0; text-align: center; }
+.welcome h1 { margin: 0; font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.04em; }
+.welcome p { margin: 14px auto 0; max-width: 520px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.welcome .chip {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 7px 11px;
+  border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted-2); font-size: 10.5px;
+}
+.suggestions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 26px; }
+.suggestion {
+  padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--panel); color: var(--muted); font-size: 12px; text-align: left; line-height: 1.4;
+}
+.suggestion:hover { border-color: rgba(124, 108, 255, 0.45); color: var(--text); }
+
+.msg { display: flex; gap: 10px; margin-bottom: 18px; }
+.msg.user { justify-content: flex-end; }
+.avatar {
+  flex: none; width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #080a12; font-weight: 800; font-size: 13px;
+}
+.bubble {
+  max-width: min(100%, 680px); padding: 13px 16px; border: 1px solid var(--line);
+  border-radius: 16px 16px 16px 5px; background: rgba(255, 255, 255, 0.035);
+  font-size: 14px; line-height: 1.6; overflow-wrap: anywhere;
+}
+.user .bubble {
+  border: none; border-radius: 16px 16px 5px 16px; color: #fff;
+  background: linear-gradient(135deg, #5f4fe0, #7c6cff 60%, #6f8bff);
+  white-space: pre-wrap;
+}
+.bubble p { margin: 0 0 8px; }
+.bubble p:last-child { margin-bottom: 0; }
+.bubble pre {
+  margin: 10px 0; padding: 12px; overflow-x: auto; border-radius: 10px;
+  background: #080a12; border: 1px solid var(--line); font-size: 12px; line-height: 1.5;
+}
+.bubble code { padding: 1px 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.07); font-size: 0.92em; }
+.bubble pre code { padding: 0; background: none; }
+.bubble a { color: #8fb7ff; }
+.meta { margin-top: 7px; color: var(--muted-2); font-size: 9.5px; }
+.typing .bubble { display: flex; gap: 5px; padding: 16px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #a89dff; animation: blink 1.15s infinite ease-in-out; }
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+.composer-wrap { padding: 10px 20px 18px; background: linear-gradient(to top, var(--bg) 55%, transparent); }
+.composer {
+  display: flex; align-items: flex-end; gap: 10px; padding: 8px 8px 8px 16px;
+  border: 1px solid var(--line-strong); border-radius: 18px; background: var(--panel);
+}
+.composer:focus-within { border-color: rgba(124, 108, 255, 0.55); box-shadow: 0 0 0 4px rgba(124, 108, 255, 0.1); }
+.composer textarea {
+  flex: 1; min-width: 0; max-height: 180px; padding: 8px 0; border: none; outline: none;
+  background: transparent; resize: none; font-size: 14px; line-height: 1.5;
+}
+.composer textarea::placeholder { color: var(--muted-2); }
+.send {
+  flex: none; width: 38px; height: 38px; display: grid; place-items: center;
+  border: none; border-radius: 12px; background: linear-gradient(135deg, var(--accent), #5b8cff); color: #fff;
+}
+.send:disabled { opacity: 0.3; cursor: default; }
+.send svg { width: 18px; height: 18px; }
+.hint { display: flex; justify-content: space-between; gap: 12px; max-width: 900px; margin: 8px auto 0; color: var(--muted-2); font-size: 10px; }
+kbd { padding: 1px 5px; border: 1px solid var(--line-strong); border-radius: 5px; font-size: 9px; }
+
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; }
+.modal[hidden] { display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(3, 4, 8, 0.72); backdrop-filter: blur(6px); }
+.modal-panel {
+  position: relative; width: min(560px, 100%); max-height: 90dvh; overflow-y: auto;
+  border: 1px solid var(--line-strong); border-radius: 18px; background: var(--panel);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+}
+.modal-head { display: flex; justify-content: space-between; gap: 16px; padding: 20px 22px 10px; }
+.modal-head h2 { margin: 0; font-size: 20px; }
+.modal-head p { margin: 6px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.modal-body { padding: 8px 22px 22px; }
+.modal-body label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: 11px; }
+.modal-body input {
+  width: 100%; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 10px;
+  outline: none; background: #080a12; font-size: 13px;
+}
+.modal-body input:focus { border-color: rgba(124, 108, 255, 0.55); }
+.modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+.primary-btn, .ghost-btn { padding: 10px 15px; border-radius: 10px; font-size: 12px; }
+.primary-btn { border: none; background: linear-gradient(135deg, var(--accent), #5b8cff); color: #fff; }
+.ghost-btn { border: 1px solid var(--line-strong); background: transparent; color: var(--muted); }
+.modal-note { margin: 16px 0 0; color: var(--muted-2); font-size: 10.5px; line-height: 1.6; }
+.toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 60; transform: translate(-50%, 20px);
+  max-width: min(90vw, 460px); padding: 10px 14px; border: 1px solid var(--line-strong);
+  border-radius: 12px; background: #111422; color: var(--text); font-size: 12px;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.error { border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+@media (max-width: 620px) {
+  .app { border: none; }
+  .topbar { padding: 12px 14px; }
+  .status { display: none; }
+  .messages { padding: 18px 14px 6px; }
+  .welcome { margin-top: 4vh; }
+  .suggestions { grid-template-columns: 1fr; }
+  .composer-wrap { padding: 8px 12px 14px; }
+  .hint span:first-child { display: none; }
+  .hint { justify-content: flex-end; }
+}
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">Л</span>
+        <span class="brand-copy"><strong>Люмен</strong><em>веб-версия</em></span>
+      </a>
+      <div class="top-actions">
+        <span class="status" id="status">API не настроен</span>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Настройки API">⚙</button>
+      </div>
+    </header>
+
+    <main class="messages" id="messages" aria-live="polite"></main>
+
+    <footer class="composer-wrap">
+      <form class="composer" id="composer" autocomplete="off">
+        <textarea id="input" rows="1" maxlength="8000" aria-label="Сообщение Люмену" placeholder="Спросите Люмена…"></textarea>
+        <button class="send" id="send" type="submit" aria-label="Отправить" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6.5 11.5L12 6l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </form>
+      <p class="hint"><span><kbd>Enter</kbd> — отправить, <kbd>Shift</kbd>+<kbd>Enter</kbd> — перенос строки</span><span id="modelHint"></span></p>
+    </footer>
+  </div>
+
+  <div class="modal" id="settingsModal" hidden>
+    <div class="modal-backdrop" data-close-settings=""></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="modal-head">
+        <div>
+          <h2 id="settingsTitle">Подключение API</h2>
+          <p>Любой OpenAI-совместимый сервис: OpenAI, ProxyAPI, YandexGPT, OpenRouter и другие.</p>
+        </div>
+        <button class="icon-btn" id="closeSettings" type="button" aria-label="Закрыть">×</button>
+      </header>
+      <div class="modal-body">
+        <label for="baseUrl">Base URL</label>
+        <input id="baseUrl" type="url" spellcheck="false" placeholder="https://api.openai.com/v1">
+        <label for="apiKey">API key</label>
+        <input id="apiKey" type="password" spellcheck="false" autocomplete="off" placeholder="sk-…">
+        <label for="modelName">Модель</label>
+        <input id="modelName" type="text" spellcheck="false" placeholder="gpt-4o-mini">
+        <div class="modal-actions">
+          <button class="primary-btn" id="saveSettings" type="button">Сохранить</button>
+          <button class="ghost-btn" id="clearChat" type="button">Очистить чат</button>
+        </div>
+        <p class="modal-note">Ключ хранится только в этом браузере, в localStorage. Не используй общий компьютер. Если провайдер блокирует запросы из браузера (CORS), веб-версия не сможет к нему подключиться — тогда нужно приложение или свой прокси.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>﻿'use strict';
+
+const SETTINGS_KEY = 'lumen-web-settings';
+const MESSAGES_KEY = 'lumen-web-messages';
+const SYSTEM_PROMPT =
+  'Ты — Люмен, дружелюбный и точный ИИ-ассистент. Отвечай на языке пользователя, ' +
+  'используй Markdown для длинных ответов и кода, не выдумывай факты. ' +
+  'Иногда добавляй короткую фразу от себя — «если коротко», «честно говоря», ' +
+  '«я бы сказал так», «давай разберёмся» — но не больше одной на ответ и не вместо ответа.';
+
+const els = {
+  messages: document.getElementById('messages'),
+  composer: document.getElementById('composer'),
+  input: document.getElementById('input'),
+  send: document.getElementById('send'),
+  status: document.getElementById('status'),
+  modelHint: document.getElementById('modelHint'),
+  settingsBtn: document.getElementById('settingsBtn'),
+  settingsModal: document.getElementById('settingsModal'),
+  closeSettings: document.getElementById('closeSettings'),
+  baseUrl: document.getElementById('baseUrl'),
+  apiKey: document.getElementById('apiKey'),
+  modelName: document.getElementById('modelName'),
+  saveSettings: document.getElementById('saveSettings'),
+  clearChat: document.getElementById('clearChat'),
+  toast: document.getElementById('toast'),
+};
+
+let messages = [];
+let sending = false;
+let toastTimer = null;
+
+function loadSettings() {
+  try {
+    return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveSettings(settings) {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
+
+function loadMessages() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(MESSAGES_KEY));
+    return Array.isArray(saved) ? saved.slice(-40) : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistMessages() {
+  try {
+    localStorage.setItem(MESSAGES_KEY, JSON.stringify(messages.slice(-40)));
+  } catch {}
+}
+
+function toast(text, tone = '') {
+  clearTimeout(toastTimer);
+  els.toast.textContent = text;
+  els.toast.className = `toast show${tone ? ` ${tone}` : ''}`;
+  toastTimer = setTimeout(() => {
+    els.toast.className = 'toast';
+  }, 3200);
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[char]));
+}
+
+function renderMarkdown(source) {
+  let text = escapeHtml(source || '');
+  const codeBlocks = [];
+  text = text.replace(/```([a-zA-Z0-9#+._-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+    const index = codeBlocks.length;
+    codeBlocks.push({ lang, code });
+    return `\u0000CODE${index}\u0000`;
+  });
+  text = text
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\n/g, '<br>');
+  text = text.replace(/\u0000CODE(\d+)\u0000/g, (_, index) => {
+    const block = codeBlocks[Number(index)];
+    if (!block) return '';
+    return `<pre><code>${block.code}</code></pre>`;
+  });
+  return text;
+}
+
+function scrollToBottom() {
+  requestAnimationFrame(() => {
+    els.messages.scrollTop = els.messages.scrollHeight;
+  });
+}
+
+function renderWelcome() {
+  els.messages.innerHTML = `
+    <div class="welcome">
+      <h1>Люмен в браузере</h1>
+      <p>Подключи свой API-ключ — и общайся с ИИ с телефона или компьютера. Без установки и без привязки к ПК.</p>
+      <div class="chip">Ключ хранится только в этом браузере</div>
+      <div class="suggestions">
+        <button class="suggestion" type="button" data-prompt="Объясни квантовую запутанность простыми словами.">Объяснить сложную тему</button>
+        <button class="suggestion" type="button" data-prompt="Помоги спланировать домашнюю тренировку на неделю.">Составить план тренировок</button>
+        <button class="suggestion" type="button" data-prompt="Придумай 5 названий и слоганов для кофейни.">Придумать названия</button>
+        <button class="suggestion" type="button" data-prompt="Напиши на JavaScript функцию debounce с объяснением.">Написать код</button>
+      </div>
+    </div>`;
+}
+
+function appendMessage(message) {
+  const welcome = els.messages.querySelector('.welcome');
+  if (welcome) welcome.remove();
+
+  const row = document.createElement('div');
+  row.className = `msg ${message.role}`;
+
+  if (message.role === 'assistant') {
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = 'Л';
+    row.appendChild(avatar);
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  if (message.role === 'assistant') {
+    const content = document.createElement('div');
+    content.innerHTML = renderMarkdown(message.content);
+    bubble.appendChild(content);
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = message.model ? `Люмен · ${message.model}` : 'Люмен';
+    bubble.appendChild(meta);
+  } else {
+    bubble.textContent = message.content;
+  }
+
+  row.appendChild(bubble);
+  els.messages.appendChild(row);
+  scrollToBottom();
+  return row;
+}
+
+function renderMessages() {
+  els.messages.innerHTML = '';
+  if (!messages.length) {
+    renderWelcome();
+    return;
+  }
+  for (const message of messages) appendMessage(message);
+  scrollToBottom();
+}
+
+function showTyping() {
+  removeTyping();
+  const row = document.createElement('div');
+  row.className = 'msg assistant typing';
+  row.id = 'typing';
+  row.innerHTML = '<div class="avatar">Л</div><div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+  els.messages.appendChild(row);
+  scrollToBottom();
+}
+
+function removeTyping() {
+  const typing = document.getElementById('typing');
+  if (typing) typing.remove();
+}
+
+function updateSendState() {
+  els.send.disabled = sending || !els.input.value.trim();
+}
+
+function autoGrow() {
+  els.input.style.height = 'auto';
+  els.input.style.height = `${Math.min(els.input.scrollHeight, 180)}px`;
+}
+
+function updateStatus() {
+  const settings = loadSettings();
+  const ready = Boolean(settings.baseUrl && settings.key && settings.model);
+  els.status.textContent = ready ? 'API подключён' : 'API не настроен';
+  els.status.classList.toggle('ok', ready);
+  els.modelHint.textContent = ready ? settings.model : '';
+}
+
+function openSettings() {
+  const settings = loadSettings();
+  els.baseUrl.value = settings.baseUrl || '';
+  els.apiKey.value = settings.key || '';
+  els.modelName.value = settings.model || '';
+  els.settingsModal.hidden = false;
+  setTimeout(() => els.baseUrl.focus(), 50);
+}
+
+function closeSettings() {
+  els.settingsModal.hidden = true;
+}
+
+function applySettings() {
+  const baseUrl = els.baseUrl.value.trim().replace(/\/+$/, '');
+  const key = els.apiKey.value.trim();
+  const model = els.modelName.value.trim();
+  if (!baseUrl || !/^https?:\/\//i.test(baseUrl)) {
+    toast('Укажи Base URL, например https://api.openai.com/v1', 'error');
+    return;
+  }
+  if (!key) {
+    toast('Вставь API key', 'error');
+    return;
+  }
+  if (!model) {
+    toast('Укажи название модели', 'error');
+    return;
+  }
+  saveSettings({ baseUrl, key, model });
+  updateStatus();
+  closeSettings();
+  toast('API сохранён', '');
+}
+
+async function sendMessage(text) {
+  const content = String(text || els.input.value).trim();
+  if (!content || sending) return;
+  const settings = loadSettings();
+  if (!settings.baseUrl || !settings.key || !settings.model) {
+    openSettings();
+    toast('Сначала подключи API', 'error');
+    return;
+  }
+
+  sending = true;
+  els.input.value = '';
+  autoGrow();
+  updateSendState();
+
+  const userMessage = { role: 'user', content };
+  messages.push(userMessage);
+  persistMessages();
+  appendMessage(userMessage);
+  showTyping();
+
+  const history = messages
+    .filter((message) => message.role === 'user' || message.role === 'assistant')
+    .slice(-20)
+    .map((message) => ({ role: message.role, content: message.content }));
+
+  try {
+    const response = await fetch(`${settings.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${settings.key}`,
+      },
+      body: JSON.stringify({
+        model: settings.model,
+        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...history],
+        temperature: 0.7,
+      }),
+    });
+    const raw = await response.text();
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error(`Сервер вернул не-JSON (код ${response.status}).`);
+    }
+    if (!response.ok) {
+      const detail = data && data.error && data.error.message ? data.error.message : raw.slice(0, 240);
+      throw new Error(`API вернул ${response.status}: ${detail}`);
+    }
+    const answer = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : '';
+    if (typeof answer !== 'string' || !answer.trim()) throw new Error('Модель вернула пустой ответ.');
+    removeTyping();
+    const assistantMessage = { role: 'assistant', content: answer.trim(), model: settings.model };
+    messages.push(assistantMessage);
+    persistMessages();
+    appendMessage(assistantMessage);
+  } catch (error) {
+    removeTyping();
+    const message = error && error.message ? error.message : 'Не удалось получить ответ.';
+    const hint = /Failed to fetch|NetworkError|Load failed/i.test(message)
+      ? ' Похоже, провайдер блокирует запросы из браузера (CORS) или нет сети.'
+      : '';
+    const note = document.createElement('div');
+    note.className = 'msg assistant';
+    note.innerHTML = `<div class="avatar">Л</div><div class="bubble"><strong>Ошибка.</strong> ${escapeHtml(message)}${escapeHtml(hint)}</div>`;
+    els.messages.appendChild(note);
+    scrollToBottom();
+    toast('Ответ не получен', 'error');
+  } finally {
+    sending = false;
+    updateSendState();
+    els.input.focus();
+  }
+}
+
+function clearChat() {
+  if (messages.length && !window.confirm('Очистить историю чата?')) return;
+  messages = [];
+  persistMessages();
+  renderMessages();
+  closeSettings();
+  toast('Чат очищен', '');
+}
+
+function bindEvents() {
+  els.settingsBtn.addEventListener('click', openSettings);
+  els.closeSettings.addEventListener('click', closeSettings);
+  document.querySelectorAll('[data-close-settings]').forEach((element) => {
+    element.addEventListener('click', closeSettings);
+  });
+  els.saveSettings.addEventListener('click', applySettings);
+  els.clearChat.addEventListener('click', clearChat);
+
+  els.composer.addEventListener('submit', (event) => {
+    event.preventDefault();
+    sendMessage();
+  });
+  els.input.addEventListener('input', () => {
+    autoGrow();
+    updateSendState();
+  });
+  els.input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+  els.messages.addEventListener('click', (event) => {
+    const suggestion = event.target.closest('[data-prompt]');
+    if (suggestion) sendMessage(suggestion.dataset.prompt);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !els.settingsModal.hidden) closeSettings();
+  });
+}
+
+function init() {
+  bindEvents();
+  messages = loadMessages();
+  renderMessages();
+  updateStatus();
+  updateSendState();
+  if (!loadSettings().key) {
+    setTimeout(openSettings, 350);
+  }
+}
+
+init();
+
+</script>
+</body>
+</html>
+

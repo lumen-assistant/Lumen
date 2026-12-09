@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -26,7 +26,7 @@
         <a href="#features">Возможности</a>
         <a href="#brain">Мозг</a>
           <a href="#install">Установка</a>
-          <a href="#mobile">Телефон</a>
+          <a href="#web">Веб-версия</a>
           <a href="#faq">Вопросы</a>
       </nav>
 
@@ -159,7 +159,7 @@
             <div>
               <span class="feature-num">04</span>
               <h3>Живёт на твоём компьютере</h3>
-              <p>Сервер работает на твоём компьютере. Чаты, память и документы лежат в JSON-файлах рядом с приложением. Нет аккаунта, телеметрии и облака; с телефона — только в домашней Wi-Fi.</p>
+              <p>Сервер работает на твоём компьютере. Чаты, память и документы лежат в JSON-файлах рядом с приложением. Нет аккаунта, телеметрии и облака.</p>
             </div>
             <div class="local-diagram">
               <div class="diagram-flow">
@@ -176,7 +176,7 @@
           <article class="feature reveal">
             <span class="feature-num">05</span>
             <h3>Понимает фото</h3>
-            <p>Прикрепи фотографию или скриншот — Люмен рассмотрит изображение и ответит по нему. Работает и с телефона.</p>
+            <p>Прикрепи фотографию или скриншот — Люмен рассмотрит изображение и ответит по нему. Работает и в веб-версии.</p>
             <figure class="photo-demo">
               <img src="lumen-mobile.png" alt="Чат Люмена с прикреплённым фото" width="390" height="844">
             </figure>
@@ -254,25 +254,28 @@
       </div>
     </section>
 
-    <section class="section mobile" id="mobile">
+    <section class="section mobile" id="web">
       <div class="container mobile-inner">
         <div class="mobile-copy reveal">
-          <p class="kicker">С телефона</p>
-          <h2>Веб-версия для телефона</h2>
-          <p>Тот же Люмен открывается в браузере телефона — без магазина приложений. Компьютер и телефон должны быть в одной Wi-Fi сети.</p>
+          <p class="kicker">Веб-версия</p>
+          <h2>Люмен на телефоне — без компьютера</h2>
+          <p>Открой веб-версию в браузере и подключи свой API-ключ. Работает на Android и iPhone, устанавливать ничего не нужно.</p>
           <ol class="mobile-steps">
-            <li><strong>Установи Люмена на компьютер</strong><span>Приложение запустит локальный сервер и модели.</span></li>
-            <li><strong>Открой «С телефона»</strong><span>В приложении появится адрес вида <code>192.168.1.10:8777</code>.</span></li>
-            <li><strong>Введи адрес в браузере</strong><span>И добавь страницу на главный экран — будет как приложение.</span></li>
+            <li><strong>Открой веб-версию</strong><span>Нажми «Открыть» — страница запустится в браузере телефона.</span></li>
+            <li><strong>Вставь API-ключ</strong><span>Base URL, ключ и модель. Ключ хранится только в твоём браузере.</span></li>
+            <li><strong>Добавь на главный экран</strong><span>Будет открываться как приложение, без магазина.</span></li>
           </ol>
-          <p class="mobile-note">Это не облако: сообщения и фото обрабатываются на твоём компьютере. Из интернета доступ не открывается.</p>
-          <a class="btn btn-primary" href="#download">Скачать для компьютера</a>
+          <p class="mobile-note">Нужен ключ OpenAI-совместимого сервиса. Запросы идут напрямую в выбранный сервис, компьютер не нужен.</p>
+          <div class="web-actions">
+            <a class="btn btn-primary" href="web.html">Открыть веб-версию</a>
+            <a class="btn btn-ghost" href="lumen-web-1.0.0.zip" download>Скачать ZIP</a>
+          </div>
         </div>
         <figure class="phone-mock reveal">
           <div class="phone-screen">
             <img src="lumen-mobile.png" alt="Люмен на телефоне: чат с фотографией" width="390" height="844">
           </div>
-          <figcaption>Мобильный браузер · без установки</figcaption>
+          <figcaption>Браузер · без установки</figcaption>
         </figure>
       </div>
     </section>
@@ -301,7 +304,7 @@
             </a>
             <div class="hash-row">
               <span>SHA-256</span>
-              <code data-hash="E205F95FB47BDFC723590B4D54D5B4ABDD23BF36925FFB71805AA754908478AF">E205F95F…478AF</code>
+              <code data-hash="5B1DC94EF2BA05E67F3539D83868D293DEA68300D3E56C86CAF10DC04001D2CA">5B1DC94E…1D2CA</code>
               <button id="copyHash" type="button">Копировать</button>
             </div>
             <p class="download-note">Пароля нет. Запусти установщик и следуй подсказкам.</p>
@@ -327,12 +330,16 @@
             <p>Только для установки Ollama и скачивания моделей при первом запуске. После этого Люмен работает офлайн.</p>
           </details>
           <details>
-            <summary>Можно пользоваться с телефона?<span></span></summary>
-            <p>Да, по домашней Wi-Fi. Открой в приложении «С телефона» адрес и введи его в браузере. Это веб-версия — из магазина приложений ничего скачивать не нужно.</p>
+            <summary>Как работает веб-версия?<span></span></summary>
+            <p>Открываешь страницу в браузере телефона и вставляешь API-ключ. Компьютер не нужен, но нужен интернет и ключ OpenAI-совместимого сервиса.</p>
           </details>
           <details>
-            <summary>Есть ли APK для Android?<span></span></summary>
-            <p>Нет. Мобильная версия — обычная веб-страница, которая открывается с твоего компьютера по Wi-Fi. Так фото и модели остаются локальными, а не уходят в чужое облако.</p>
+            <summary>Веб-версия бесплатная?<span></span></summary>
+            <p>Сам сайт бесплатный. Провайдер модели может брать оплату за запросы — это зависит от сервиса и тарифа.</p>
+          </details>
+          <details>
+            <summary>Почему нет APK?<span></span></summary>
+            <p>APK без компьютера должен содержать модель или ключ к облаку. Полноценный Qwen 3B на телефоне требует 8 ГБ ОЗУ и отдельной сборки; веб-версия работает уже сейчас.</p>
           </details>
           <details>
             <summary>Куда уходят мои данные?<span></span></summary>
@@ -368,7 +375,7 @@
         <a href="#features">Возможности</a>
         <a href="#brain">Мозг</a>
         <a href="#install">Установка</a>
-        <a href="#mobile">Телефон</a>
+        <a href="#web">Веб-версия</a>
         <a href="#download">Скачать</a>
       </div>
       <div class="footer-meta">
@@ -382,3 +389,7 @@
   <script src="script.js"></script>
 </body>
 </html>
+
+
+
+
