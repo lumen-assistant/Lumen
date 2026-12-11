@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Люмен — локальный ИИ для Windows и Linux">
   <meta property="og:description" content="Помнит тебя, читает твои документы и работает офлайн. Бесплатно, без регистрации и подписок.">
-  <meta property="og:image" content="lumen-welcome.jpg">
+  <meta property="og:image" content="assets/lumen-welcome.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2354d6e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Segoe UI,Arial' font-size='34' font-weight='700' text-anchor='middle' fill='%23090a10'%3E%D0%9B%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -27,6 +27,7 @@
         <a href="#brain">Мозг</a>
         <a href="#linux">Linux</a>
         <a href="#install">Установка</a>
+        <a href="#help">Справка</a>
         <a href="#faq">Вопросы</a>
       </nav>
 
@@ -34,7 +35,7 @@
         <a class="btn btn-primary btn-small" href="#download">Скачать</a>
 
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
-          <span></span><span></span>
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
@@ -49,12 +50,12 @@
           <p class="lead">Люмен помнит тебя, читает документы, понимает фото и отвечает без облака, аккаунта и подписки. Всё работает на твоём компьютере — под Windows и Linux.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-large" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.2.0/Lumen-Setup-1.2.0.exe" download>
+            <a class="btn btn-primary btn-large" href="downloads/Lumen-Setup-1.3.0.exe" download>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Скачать для Windows
               <span class="btn-sub">EXE · 116 МБ</span>
             </a>
-            <a class="btn btn-ghost" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.2.0/Lumen-1.2.0-x86_64.AppImage" download>
+            <a class="btn btn-ghost" href="downloads/Lumen-1.3.0-x86_64.AppImage" download>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Скачать для Linux
               <span class="btn-sub">AppImage · 111 МБ</span>
@@ -71,7 +72,7 @@
               <span class="dot"></span><span class="dot"></span><span class="dot"></span>
               <span class="app-url">127.0.0.1:8777</span>
             </div>
-            <img src="lumen-welcome.jpg" alt="Интерфейс Люмена: список чатов, выбор модели, подсказки и поле ввода" width="1400" height="900">
+            <img src="assets/lumen-welcome.jpg" alt="Интерфейс Люмена: список чатов, выбор модели, подсказки и поле ввода" width="1400" height="900">
           </div>
           <div class="float-chip chip-a"><strong>Память</strong><span>знает контекст</span></div>
           <div class="float-chip chip-b"><span class="chip-dot"></span>Работает офлайн</div>
@@ -186,7 +187,7 @@
             <h3>Понимает фото</h3>
             <p>Прикрепи фотографию или скриншот — Люмен рассмотрит изображение и ответит по нему.</p>
             <figure class="photo-demo">
-              <img src="lumen-mobile.png" alt="Чат Люмена с прикреплённым фото" width="390" height="844">
+              <img src="assets/lumen-mobile.png" alt="Чат Люмена с прикреплённым фото" width="390" height="844">
             </figure>
           </article>
         </div>
@@ -205,7 +206,7 @@
           </ul>
         </div>
         <figure class="brain-shot">
-          <img src="lumen-brain.jpg?v=2" alt="Панель «Мозг Люмена» с вкладками Характер, Память и Знания" width="800" height="700" decoding="async">
+          <img src="assets/lumen-brain.jpg?v=2" alt="Панель «Мозг Люмена» с вкладками Характер, Память и Знания" width="800" height="700" decoding="async">
           <figcaption>Панель «Мозг Люмена»: три вкладки, всё локально</figcaption>
         </figure>
       </div>
@@ -262,7 +263,7 @@
             <strong>Автообновление на Windows и Linux</strong>
             <p>При запуске Люмен сам проверяет новые версии. На Windows скачивает установщик, на Linux — новый AppImage, затем перезапускается. Заходить на сайт каждый раз не нужно.</p>
           </div>
-          <span class="update-version">Версия 1.2.0</span>
+          <span class="update-version">Версия 1.3.0</span>
         </div>
       </div>
     </section>
@@ -288,9 +289,9 @@
                 <span class="step-num">01</span>
                 <div>
                   <h3>Скачай установщик</h3>
-                  <p>Один файл Lumen-Setup-1.2.0.exe на 116 МБ. Node.js и настройка сервера не нужны.</p>
+                  <p>Один файл Lumen-Setup-1.3.0.exe на 116 МБ. Node.js и настройка сервера не нужны.</p>
                   <div class="step-links">
-                    <a href="https://github.com/lumen-assistant/Lumen/releases/download/v1.2.0/Lumen-Setup-1.2.0.exe" download>Lumen-Setup-1.2.0.exe</a>
+                    <a href="downloads/Lumen-Setup-1.3.0.exe" download>Lumen-Setup-1.3.0.exe</a>
                   </div>
                 </div>
               </li>
@@ -322,9 +323,9 @@
                 <span class="step-num">01</span>
                 <div>
                   <h3>Скачай AppImage</h3>
-                  <p>Файл Lumen-1.2.0-x86_64.AppImage на 111 МБ. Работает в Ubuntu, Fedora, Debian, Arch и других дистрибутивах.</p>
+                  <p>Файл Lumen-1.3.0-x86_64.AppImage на 111 МБ. Работает в Ubuntu, Fedora, Debian, Arch и других дистрибутивах.</p>
                   <div class="step-links">
-                    <a href="https://github.com/lumen-assistant/Lumen/releases/download/v1.2.0/Lumen-1.2.0-x86_64.AppImage" download>Lumen-1.2.0-x86_64.AppImage</a>
+                    <a href="downloads/Lumen-1.3.0-x86_64.AppImage" download>Lumen-1.3.0-x86_64.AppImage</a>
                   </div>
                 </div>
               </li>
@@ -333,7 +334,7 @@
                 <div>
                   <h3>Сделай файл исполняемым</h3>
                   <p>Открой терминал в папке загрузок и выполни команду.</p>
-                  <code class="inline-code">chmod +x Lumen-1.2.0-x86_64.AppImage</code>
+                  <code class="inline-code">chmod +x Lumen-1.3.0-x86_64.AppImage</code>
                 </div>
               </li>
               <li>
@@ -349,7 +350,7 @@
                 <div>
                   <h3>Запусти Люмена</h3>
                   <p>Двойной клик по AppImage или команда ниже. При первом запуске скачаются модели — около 8 ГБ.</p>
-                  <code class="inline-code">./Lumen-1.2.0-x86_64.AppImage</code>
+                  <code class="inline-code">./Lumen-1.3.0-x86_64.AppImage</code>
                 </div>
               </li>
             </ol>
@@ -394,7 +395,7 @@
             <li><strong>Данные</strong><span>Чаты, память и документы лежат в ~/.config/Lumen и не уходят в сеть.</span></li>
           </ul>
           <div class="hero-actions linux-actions">
-            <a class="btn btn-primary" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.2.0/Lumen-1.2.0-x86_64.AppImage" download>
+            <a class="btn btn-primary" href="downloads/Lumen-1.3.0-x86_64.AppImage" download>
               Скачать для Linux
               <span class="btn-sub">AppImage · 111 МБ</span>
             </a>
@@ -405,7 +406,7 @@
         <div class="terminal reveal" aria-label="Команды для установки на Linux">
           <div class="terminal-top"><span></span><span></span><span></span><em>bash</em></div>
           <pre><code><span class="t-comment"># 1. Сделать AppImage исполняемым</span>
-chmod +x Lumen-1.2.0-x86_64.AppImage
+chmod +x Lumen-1.3.0-x86_64.AppImage
 
 <span class="t-comment"># 2. Поставить Ollama</span>
 curl -fsSL https://ollama.com/install.sh | sh
@@ -414,14 +415,14 @@ curl -fsSL https://ollama.com/install.sh | sh
 sudo apt install libfuse2
 
 <span class="t-comment"># 4. Запуск</span>
-./Lumen-1.2.0-x86_64.AppImage</code></pre>
+./Lumen-1.3.0-x86_64.AppImage</code></pre>
         </div>
       </div>
     </section>
     <section class="download" id="download">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">Версия 1.2.0</p>
+          <p class="kicker">Версия 1.3.0</p>
           <h2>Скачай Люмена</h2>
           <p>Выбери свою систему. Модели скачиваются при первом запуске — это около 8 ГБ.</p>
         </div>
@@ -433,14 +434,14 @@ sudo apt install libfuse2
               <h3>Windows 10/11</h3>
             </div>
             <p class="download-desc">Установщик с автообновлением: приложение само проверяет новые версии, скачивает их и предлагает обновиться.</p>
-            <a class="btn btn-primary btn-large" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.2.0/Lumen-Setup-1.2.0.exe" download>
+            <a class="btn btn-primary btn-large" href="downloads/Lumen-Setup-1.3.0.exe" download>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Скачать для Windows
               <span class="btn-sub">EXE · 116 МБ</span>
             </a>
             <div class="hash-row">
               <span>SHA-256</span>
-              <code data-hash="36C17DD72C09F537825EDA36CB423563558F34D84DEA83C4EA7D9C19C2C8EF79">36C17DD7…2C8EF79</code>
+              <code data-hash="B34849A7F780C89165E4205C6754F736CC3A127E1580D29A513650FD54CB0305">B34849A7…54CB0305</code>
               <button type="button">Копировать</button>
             </div>
             <p class="download-note">Пароля нет. Запусти установщик и следуй подсказкам.</p>
@@ -452,17 +453,70 @@ sudo apt install libfuse2
               <h3>Linux x86-64</h3>
             </div>
             <p class="download-desc">AppImage: один файл, без установки и без root. Обновляется сам — скачивает новый AppImage, заменяет файл и перезапускается.</p>
-            <a class="btn btn-ghost btn-large" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.2.0/Lumen-1.2.0-x86_64.AppImage" download>
+            <a class="btn btn-ghost btn-large" href="downloads/Lumen-1.3.0-x86_64.AppImage" download>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Скачать для Linux
               <span class="btn-sub">AppImage · 111 МБ</span>
             </a>
             <div class="hash-row">
               <span>SHA-256</span>
-              <code data-hash="56EAECACEC9BE0C040341392A5D3DBBFFB6AE9D9E8B8C9EA123A3845576955E2">56EAECAC…76955E2</code>
+              <code data-hash="8195F9FFCE094D6F3488140EC9EC7CEDFFC512B58D731AB0C96892C23DB67DFB">8195F9FF…DB67DFB</code>
               <button type="button">Копировать</button>
             </div>
-            <p class="download-note">Сделай файл исполняемым: <code>chmod +x Lumen-1.2.0-x86_64.AppImage</code>.</p>
+            <p class="download-note">Сделай файл исполняемым: <code>chmod +x Lumen-1.3.0-x86_64.AppImage</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="help">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Справка</p>
+          <h2>Что умеет Люмен и как это включить</h2>
+          <p class="section-sub">Короткие ответы на «а как?» — без документации на сто страниц. Внутри приложения то же самое лежит в меню из трёх полосок.</p>
+        </div>
+
+        <div class="feature-grid reveal">
+          <article class="feature">
+            <span class="feature-num">01</span>
+            <h3>Характер за один клик</h3>
+            <p>В «Мозге Люмена» есть готовые шаблоны: друг, кратко и по делу, наставник, программист, редактор, аналитик. Нажми — инструкция и манера общения поменяются сразу.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">02</span>
+            <h3>Память</h3>
+            <p>Добавь факты о себе: имя, город, привычки, проекты. Люмен будет учитывать их в каждом ответе, пока включён переключатель «Учитывать память».</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">03</span>
+            <h3>Знания: PDF и DOCX</h3>
+            <p>Загружай документы прямо в приложение. Текст вытаскивается автоматически, режется на фрагменты и ищется по смыслу. В ответе появится источник. Сканы без текстового слоя не читаются.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">04</span>
+            <h3>Интернет и Википедия</h3>
+            <p>Включи доступ к интернету — Люмен сам найдёт статью по вопросу и ответит по ней со ссылкой. Ссылку из сообщения он тоже откроет и перескажет.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">05</span>
+            <h3>Размышления</h3>
+            <p>Когда режим включён, видно, как Люмен думает: план, проверка фактов, структура. Черновик сохраняется под ответом. Три уровня глубины — от быстрого до максимального.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">06</span>
+            <h3>Фото и скриншоты</h3>
+            <p>Прикрепи картинку: Люмен опишет, что видно, прочитает текст на скриншоте и ответит по содержимому. До четырёх изображений в одном сообщении.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">07</span>
+            <h3>Горячие клавиши</h3>
+            <p><code>Enter</code> — отправить, <code>Shift + Enter</code> — перенос строки, <code>Esc</code> — закрыть окно, <code>Ctrl + V</code> — вставить фото из буфера.</p>
+          </article>
+          <article class="feature feature-wide">
+            <span class="feature-num">08</span>
+            <h3>Меню из трёх полосок</h3>
+            <p>В приложении справа сверху есть кнопка с тремя полосками. Там справка, горячие клавиши, версия, ссылки на сайт и релизы, а также быстрый переход к характеру, настройкам ИИ и подключению API.</p>
           </article>
         </div>
       </div>
@@ -490,7 +544,7 @@ sudo apt install libfuse2
           </details>
           <details>
             <summary>Есть ли версия для Linux?<span></span></summary>
-            <p>Да, и она полноценная: тот же интерфейс, память, база знаний и настройки ИИ. Скачай AppImage для x86-64, выполни <code>chmod +x Lumen-1.2.0-x86_64.AppImage</code> и запусти файл. Ollama ставится одной командой <code>curl -fsSL https://ollama.com/install.sh | sh</code>. Если AppImage не стартует, поставь FUSE 2: <code>sudo apt install libfuse2</code>.</p>
+            <p>Да, и она полноценная: тот же интерфейс, память, база знаний и настройки ИИ. Скачай AppImage для x86-64, выполни <code>chmod +x Lumen-1.3.0-x86_64.AppImage</code> и запусти файл. Ollama ставится одной командой <code>curl -fsSL https://ollama.com/install.sh | sh</code>. Если AppImage не стартует, поставь FUSE 2: <code>sudo apt install libfuse2</code>.</p>
           </details>
           <details>
             <summary>Куда уходят мои данные?<span></span></summary>
