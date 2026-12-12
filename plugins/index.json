@@ -1,0 +1,20 @@
+{
+  "plugins": [
+    {
+      "name": "Помодоро",
+      "version": "1.0.0",
+      "author": "Люмен",
+      "icon": "🍅",
+      "description": "Таймер на 25 минут: старт, пауза и сброс. Добавляет кнопку в шапку приложения.",
+      "url": "https://raw.githubusercontent.com/lumen-assistant/Lumen/main/plugins/pomodoro.json"
+    },
+    {
+      "name": "Счётчик",
+      "version": "1.0.0",
+      "author": "Люмен",
+      "icon": "🔢",
+      "description": "Простой счётчик нажатий с кнопками плюс и минус.",
+      "url": "https://raw.githubusercontent.com/lumen-assistant/Lumen/main/plugins/counter.json"
+    }
+  ]
+}

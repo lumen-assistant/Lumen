@@ -1,0 +1,57 @@
+{
+  "format": "lumen-plugin",
+  "formatVersion": 1,
+  "name": "Счётчик",
+  "version": "1.0.0",
+  "author": "Люмен",
+  "icon": "🔢",
+  "description": "Простой счётчик нажатий с кнопками плюс и минус.",
+  "launcher": false,
+  "scene": {
+    "width": 260,
+    "height": 180,
+    "background": "#0e1018",
+    "widgets": [
+      {
+        "id": "value",
+        "type": "text",
+        "x": 16,
+        "y": 16,
+        "w": 228,
+        "h": 56,
+        "text": "0",
+        "color": "#38bdf8",
+        "bg": "transparent",
+        "radius": 0,
+        "fontSize": 44
+      },
+      {
+        "id": "plus",
+        "type": "button",
+        "x": 16,
+        "y": 92,
+        "w": 108,
+        "h": 44,
+        "text": "+1",
+        "color": "#ffffff",
+        "bg": "#7c6cff",
+        "radius": 12,
+        "fontSize": 18
+      },
+      {
+        "id": "minus",
+        "type": "button",
+        "x": 136,
+        "y": 92,
+        "w": 108,
+        "h": 44,
+        "text": "−1",
+        "color": "#e8ecf7",
+        "bg": "#262b40",
+        "radius": 12,
+        "fontSize": 18
+      }
+    ]
+  },
+  "code": "var count = 0;\n\nfunction show() {\n  lumen.setText('value', String(count));\n}\n\nlumen.on('plus', 'click', function () {\n  count += 1;\n  show();\n});\n\nlumen.on('minus', 'click', function () {\n  count -= 1;\n  show();\n});\n\nshow();"
+}

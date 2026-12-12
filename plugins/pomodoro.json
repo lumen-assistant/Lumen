@@ -1,0 +1,96 @@
+{
+  "format": "lumen-plugin",
+  "formatVersion": 1,
+  "name": "Помодоро",
+  "version": "1.0.0",
+  "author": "Люмен",
+  "icon": "🍅",
+  "description": "Таймер на 25 минут: старт, пауза и сброс.",
+  "launcher": true,
+  "scene": {
+    "width": 320,
+    "height": 200,
+    "background": "#0e1018",
+    "widgets": [
+      {
+        "id": "title",
+        "type": "text",
+        "x": 16,
+        "y": 12,
+        "w": 200,
+        "h": 24,
+        "text": "Помидор",
+        "color": "#e8ecf7",
+        "bg": "transparent",
+        "radius": 0,
+        "fontSize": 18
+      },
+      {
+        "id": "time",
+        "type": "text",
+        "x": 16,
+        "y": 40,
+        "w": 240,
+        "h": 52,
+        "text": "25:00",
+        "color": "#7c6cff",
+        "bg": "transparent",
+        "radius": 0,
+        "fontSize": 36
+      },
+      {
+        "id": "start",
+        "type": "button",
+        "x": 16,
+        "y": 104,
+        "w": 92,
+        "h": 38,
+        "text": "Старт",
+        "color": "#ffffff",
+        "bg": "#7c6cff",
+        "radius": 10,
+        "fontSize": 14
+      },
+      {
+        "id": "stop",
+        "type": "button",
+        "x": 116,
+        "y": 104,
+        "w": 92,
+        "h": 38,
+        "text": "Пауза",
+        "color": "#e8ecf7",
+        "bg": "#262b40",
+        "radius": 10,
+        "fontSize": 14
+      },
+      {
+        "id": "reset",
+        "type": "button",
+        "x": 216,
+        "y": 104,
+        "w": 88,
+        "h": 38,
+        "text": "Сброс",
+        "color": "#e8ecf7",
+        "bg": "#262b40",
+        "radius": 10,
+        "fontSize": 14
+      },
+      {
+        "id": "status",
+        "type": "text",
+        "x": 16,
+        "y": 158,
+        "w": 288,
+        "h": 22,
+        "text": "Готов к работе",
+        "color": "#9aa4bf",
+        "bg": "transparent",
+        "radius": 0,
+        "fontSize": 12
+      }
+    ]
+  },
+  "code": "var left = 25 * 60;\nvar timer = null;\n\nfunction show() {\n  var m = Math.floor(left / 60);\n  var s = left % 60;\n  lumen.setText('time', m + ':' + (s < 10 ? '0' + s : s));\n}\n\nfunction stopTimer() {\n  if (timer) { clearInterval(timer); timer = null; }\n}\n\nlumen.on('start', 'click', function () {\n  if (timer) return;\n  lumen.setText('status', 'Работаем');\n  timer = setInterval(function () {\n    left -= 1;\n    if (left < 0) {\n      stopTimer();\n      left = 25 * 60;\n      show();\n      lumen.setText('status', 'Время вышло');\n      lumen.toast('Помидор готов');\n      return;\n    }\n    show();\n  }, 1000);\n});\n\nlumen.on('stop', 'click', function () {\n  stopTimer();\n  lumen.setText('status', 'Пауза');\n});\n\nlumen.on('reset', 'click', function () {\n  stopTimer();\n  left = 25 * 60;\n  show();\n  lumen.setText('status', 'Готов к работе');\n});\n\nshow();"
+}
