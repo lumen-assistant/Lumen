@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Люмен — ИИ-чат</title>
+  <meta name="description" content="Люмен — локальный ИИ-чат с выбором моделей, фото и лимитом сообщений.">
+  <meta name="theme-color" content="#07080c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Люмен">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css?v=11">
+</head>
+<body>
+  <div class="auth-screen" id="authScreen" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 5.5l3.9 10.6L34.5 20l-10.6 3.9L20 34.5l-3.9-10.6L5.5 20l10.6-3.9L20 5.5z" fill="rgba(255,255,255,.94)"/>
+            <circle cx="29.6" cy="10.4" r="2.6" fill="rgba(255,255,255,.55)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Люмен</div>
+          <div class="brand-sub">локальный ИИ-ассистент</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-auth-tab="login" type="button" role="tab" aria-selected="true">Вход</button>
+        <button class="auth-tab" data-auth-tab="register" type="button" role="tab" aria-selected="false">Регистрация</button>
+      </div>
+
+      <form class="auth-form" id="authLoginForm">
+        <label class="field-label" for="loginName">Имя</label>
+        <input class="api-input" id="loginName" autocomplete="username" placeholder="Твоё имя в Люмене">
+        <label class="field-label" for="loginPassword">Пароль</label>
+        <input class="api-input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Пароль">
+        <button class="primary-btn auth-submit" type="submit">Войти</button>
+      </form>
+
+      <form class="auth-form" id="authRegisterForm" hidden>
+        <label class="field-label" for="regEmail">Почта</label>
+        <input class="api-input" id="regEmail" type="email" autocomplete="email" placeholder="name@mail.ru">
+        <label class="field-label" for="regName">Имя</label>
+        <input class="api-input" id="regName" autocomplete="username" placeholder="Придумай имя для входа">
+        <label class="field-label" for="regPassword">Пароль</label>
+        <input class="api-input" id="regPassword" type="password" autocomplete="new-password" placeholder="Придумай пароль (не от почты)">
+        <label class="field-label" for="regRepeat">Повтори пароль</label>
+        <input class="api-input" id="regRepeat" type="password" autocomplete="new-password" placeholder="Ещё раз тот же пароль">
+        <button class="primary-btn auth-submit" type="submit">Создать аккаунт</button>
+      </form>
+
+      <p class="auth-error" id="authError" hidden></p>
+      <p class="auth-note">На одну почту — один аккаунт. Данные аккаунта хранятся только на этом компьютере.</p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <div class="app-bg" id="appBg" aria-hidden="true"></div>
+    <div class="scrim" id="scrim"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 5.5l3.9 10.6L34.5 20l-10.6 3.9L20 34.5l-3.9-10.6L5.5 20l10.6-3.9L20 5.5z" fill="rgba(255,255,255,.94)"/>
+            <circle cx="29.6" cy="10.4" r="2.6" fill="rgba(255,255,255,.55)"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">Люмен</div>
+          <div class="brand-sub" id="brandUser">ИИ-ассистент</div>
+        </div>
+      </div>
+
+      <button class="new-chat" id="newChat" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        Новый чат
+      </button>
+
+      <button class="brain-btn" id="brainBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9L12 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M18.5 15.5l.7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1z" fill="currentColor" opacity=".75"/>
+        </svg>
+        <span>Мозг Люмена</span>
+        <span class="brain-badge" id="brainBadge" hidden>0</span>
+      </button>
+
+      <button class="brain-btn" id="settingsBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h9M19 7h1M4 17h3M13 17h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="16.5" cy="7" r="2.2" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="10" cy="17" r="2.2" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span>Настройки ИИ</span>
+      </button>
+
+      <label class="sidebar-search" for="chatSearch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <input id="chatSearch" type="search" placeholder="Поиск по чатам" autocomplete="off" aria-label="Поиск по чатам">
+      </label>
+      <div class="sidebar-label">Чаты</div>
+      <nav class="chat-list" id="chatList" aria-label="Список чатов"></nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" id="providerDot"></span>
+        <span class="provider-label" id="providerLabel">Проверяю…</span>
+        <span class="footer-limit" id="footerLimit"></span>
+        <button class="api-btn" id="apiBtn" type="button" title="Подключение API" aria-label="Подключение API">API</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть список чатов">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div class="chat-heading">
+          <h1 id="chatTitle">Новый чат</h1>
+          <div class="chat-meta" id="chatMeta">Люмен</div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="plugin-launchers" id="pluginLaunchers"></div>
+          <button class="icon-btn plugins-btn" id="pluginsBtn" type="button" aria-label="Плагины" title="Плагины">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 4.5a2 2 0 014 0V6h3.5a1.5 1.5 0 011.5 1.5V11h1.5a2 2 0 010 4H18v3.5a1.5 1.5 0 01-1.5 1.5H13v-1.5a2 2 0 00-4 0V20H5.5A1.5 1.5 0 014 18.5V15h1.5a2 2 0 000-4H4V7.5A1.5 1.5 0 015.5 6H9V4.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn more-btn" id="moreBtn" type="button" aria-label="Меню и справка" title="Меню и справка">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div class="rate" id="rate" title="Остаток лимита сообщений">
+            <div class="rate-pips" id="ratePips"></div>
+            <div class="rate-label" id="rateLabel">— / —</div>
+          </div>
+
+          <div class="model-picker" id="modelPicker">
+            <button class="model-btn" id="modelBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="model-dot" id="modelDot"></span>
+              <span class="model-btn-label" id="modelName">Люмен</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="model-menu" id="modelMenu" role="listbox" aria-label="Выбор модели"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="demo-notice" id="demoNotice" hidden>
+        <span class="demo-badge">Демо</span>
+        <span>Модель ещё не подключена — ответы приходят из заглушки. Впишите <code>provider.api_key</code> в <code>config.json</code> и перезапустите сервер.</span>
+      </div>
+
+      <section class="messages" id="messages" aria-live="polite">
+        <div class="messages-inner" id="messagesInner"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="attach-preview" id="attachPreview" hidden></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <button class="attach-btn" id="attachBtn" type="button" aria-label="Прикрепить фото" title="Прикрепить фото">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8.5 12.5l5.7-5.7a3 3 0 114.2 4.2l-7.3 7.3a5 5 0 01-7.1-7.1l7.6-7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <input type="file" id="imageInput" accept="image/*" multiple hidden>
+          <textarea id="input" rows="1" maxlength="8000" placeholder="Спросите Люмена или прикрепите фото…"></textarea>
+          <button class="send" id="send" type="submit" aria-label="Отправить сообщение" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5M6.5 11.5L12 6l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="send stop" id="stop" type="button" aria-label="Остановить генерацию" title="Остановить генерацию" hidden>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="10" rx="1.8" fill="currentColor"/>
+            </svg>
+          </button>
+        </form>
+        <div class="composer-hint">
+          <span><kbd>Enter</kbd> — отправить, <kbd>Shift</kbd>+<kbd>Enter</kbd> — перенос строки</span>
+          <span id="limitHint"></span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal" id="brainModal" hidden>
+    <div class="modal-backdrop" data-close-brain></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="brainTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-mark">Л</span>
+          <div>
+            <h2 id="brainTitle">Мозг Люмена</h2>
+            <p>Характер, память и знания, которые делают его твоим</p>
+          </div>
+        </div>
+        <button class="icon-btn modal-close" id="brainClose" type="button" aria-label="Закрыть">×</button>
+      </header>
+
+      <div class="brain-tabs" role="tablist">
+        <button class="brain-tab active" data-tab="persona" type="button" role="tab" aria-selected="true">Характер</button>
+        <button class="brain-tab" data-tab="memory" type="button" role="tab" aria-selected="false">Память <span class="tab-count" id="memoryCount">0</span></button>
+        <button class="brain-tab" data-tab="docs" type="button" role="tab" aria-selected="false">Знания <span class="tab-count" id="docsCount">0</span></button>
+      </div>
+
+      <div class="brain-body">
+        <section class="brain-panel active" data-panel="persona">
+          <div class="template-block">
+            <div class="field-label">Готовый характер</div>
+            <div class="template-grid" id="templateGrid"></div>
+            <p class="hint">Нажми на шаблон — Люмен сразу поменяет манеру общения. Текст ниже можно потом поправить вручную.</p>
+          </div>
+          <label class="field-label" for="personaInput">Системная инструкция</label>
+          <textarea id="personaInput" class="brain-textarea" rows="10" spellcheck="false" placeholder="Опиши, какой Люмен: характер, стиль, правила, чего избегать…"></textarea>
+          <div class="brain-actions">
+            <span class="hint">Применяется к каждому ответу. Например: «Отвечай кратко, с юмором, но по делу».</span>
+            <button class="primary-btn" id="personaSave" type="button">Сохранить</button>
+          </div>
+        </section>
+
+        <section class="brain-panel" data-panel="memory" hidden>
+          <p class="panel-hint">Факты, которые Люмен будет помнить в каждом чате. Добавляй только то, что действительно важно.</p>
+          <form class="inline-form" id="memoryForm">
+            <input id="memoryInput" type="text" maxlength="1000" placeholder="Например: меня зовут Даниил, я живу в Москве">
+            <button class="primary-btn" type="submit">Добавить</button>
+          </form>
+          <div class="memory-list" id="memoryList"></div>
+        </section>
+
+        <section class="brain-panel" data-panel="docs" hidden>
+          <p class="panel-hint">Загрузи файлы — Люмен будет искать ответы по ним и указывать источник. Поддерживаются PDF, DOCX, TXT, MD, CSV и JSON. Текст из PDF и DOCX вытаскивается автоматически.</p>
+          <div class="upload-row">
+            <input type="file" id="docInput" accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx" multiple>
+            <button class="primary-btn" id="docUpload" type="button">Загрузить в базу</button>
+          </div>
+          <div class="upload-status" id="uploadStatus" hidden></div>
+          <div class="embed-status" id="embedStatus"></div>
+          <div class="doc-list" id="docList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="apiModal" hidden>
+    <div class="modal-backdrop" data-close-api></div>
+    <div class="modal-panel api-panel" role="dialog" aria-modal="true" aria-labelledby="apiTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-mark">Л</span>
+          <div>
+            <h2 id="apiTitle">Подключение API</h2>
+            <p>Ollama или любой OpenAI-совместимый сервер</p>
+          </div>
+        </div>
+        <button class="icon-btn modal-close" id="apiClose" type="button" aria-label="Закрыть">×</button>
+      </header>
+      <div class="api-body">
+        <label class="field-label" for="apiCompany">Компания</label>
+        <select class="api-input" id="apiCompany"></select>
+        <label class="field-label" for="apiBase">Base URL</label>
+        <input class="api-input" id="apiBase" type="url" spellcheck="false" placeholder="https://api.openai.com/v1">
+        <label class="field-label" for="apiKey">API key</label>
+        <input class="api-input" id="apiKey" type="password" spellcheck="false" autocomplete="off" placeholder="Вставь ключ из личного кабинета">
+        <p class="api-hint" id="apiKeyHint"></p>
+        <div class="api-actions">
+          <button class="ghost-btn" id="apiLoadModels" type="button">Проверить ключ и показать модели</button>
+          <span class="api-status" id="apiStatus"></span>
+        </div>
+        <div class="api-models" id="apiModels"></div>
+        <div class="api-actions">
+          <button class="primary-btn" id="apiAddModels" type="button" hidden>Добавить выбранные</button>
+        </div>
+        <p class="field-label api-added-title">Уже добавленные модели</p>
+        <div class="api-added" id="apiAdded"></div>
+        <p class="api-note">Ключ хранится в <code>config.json</code> на этом компьютере. Выбери компанию, вставь API key, нажми «Проверить» и отметь нужные модели — они появятся в списке моделей Люмена.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="settingsModal" hidden>
+    <div class="modal-backdrop" data-close-settings></div>
+    <div class="modal-panel settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-mark">Л</span>
+          <div>
+            <h2 id="settingsTitle">Настройки</h2>
+            <p>Аккаунт, приложение и ИИ</p>
+          </div>
+        </div>
+        <button class="icon-btn modal-close" id="settingsClose" type="button" aria-label="Закрыть">×</button>
+      </header>
+
+      <div class="settings-tabs" role="tablist">
+        <button class="settings-tab active" data-settings-tab="ai" type="button" role="tab" aria-selected="true">ИИ</button>
+        <button class="settings-tab" data-settings-tab="account" type="button" role="tab" aria-selected="false">Аккаунт</button>
+        <button class="settings-tab" data-settings-tab="app" type="button" role="tab" aria-selected="false">Приложение</button>
+      </div>
+
+      <div class="settings-body">
+        <div class="settings-pane" data-settings-panel="ai">
+        <section class="settings-section">
+          <div class="settings-heading">
+            <h3>Модель</h3>
+            <span class="settings-note">Что использует Люмен</span>
+          </div>
+          <div class="model-cards" id="settingsModels"></div>
+          <button class="ghost-btn" id="openModelSetup" type="button">Открыть мастер моделей</button>
+          <p class="settings-hint">Скачать или удалить модели Ollama, установить Ollama заново.</p>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-row">
+            <div class="settings-copy">
+              <h3>Размышление</h3>
+              <p>Люмен продумывает ответ перед отправкой. Выключи, если нужен быстрый короткий ответ.</p>
+            </div>
+            <button class="switch" id="reasoningToggle" type="button" role="switch" aria-checked="true" aria-label="Размышление">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+          <div class="segmented" id="reasoningLevels" role="radiogroup" aria-label="Уровень размышления">
+            <button type="button" data-level="normal" role="radio" aria-checked="true">Нормальный</button>
+            <button type="button" data-level="high" role="radio" aria-checked="false">Высокий</button>
+            <button type="button" data-level="max" role="radio" aria-checked="false">Максимальный</button>
+          </div>
+          <p class="settings-hint" id="reasoningHint"></p>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-row">
+            <div class="settings-copy">
+              <h3>Доступ к интернету</h3>
+              <p>Люмен открывает ссылки из твоего сообщения и отвечает по тексту страницы.</p>
+            </div>
+            <button class="switch" id="internetToggle" type="button" role="switch" aria-checked="false" aria-label="Доступ к интернету">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-row">
+            <div class="settings-copy">
+              <h3>Управление компьютером</h3>
+              <p>Люмен сможет смотреть файлы, создавать папки, запускать команды и открывать проводник. Каждое действие выполняется только после твоего разрешения.</p>
+            </div>
+            <button class="switch" id="agentToggle" type="button" role="switch" aria-checked="false" aria-label="Управление компьютером">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-row">
+            <div class="settings-copy">
+              <h3>Второй курсор</h3>
+              <p>Когда Люмен управляет мышью, на экране появляется его собственный курсор со значком — видно, куда он собирается нажать. Мышь и клавиатура срабатывают только после твоего разрешения.</p>
+            </div>
+            <button class="switch" id="pointerToggle" type="button" role="switch" aria-checked="true" aria-label="Второй курсор">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+          <div class="settings-update-row">
+            <button class="ghost-btn" id="pointerPreview" type="button">Показать курсор</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-row">
+            <div class="settings-copy">
+              <h3>Учитывать память</h3>
+              <p>Факты из «Мозга Люмена» подмешиваются в каждый ответ.</p>
+            </div>
+            <button class="switch" id="memoryToggle" type="button" role="switch" aria-checked="true" aria-label="Учитывать память">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-row">
+            <div class="settings-copy">
+              <h3>Температура</h3>
+              <p>Ниже — точнее и строже, выше — живее и разнообразнее.</p>
+            </div>
+            <output class="settings-value" id="temperatureValue" for="temperatureRange">0.7</output>
+          </div>
+          <input class="range" id="temperatureRange" type="range" min="0" max="1.2" step="0.1" value="0.7" aria-label="Температура ответов">
+          <div class="range-scale"><span>Точно</span><span>Творчески</span></div>
+        </section>
+
+        <section class="settings-section" id="settingsUpdates" hidden>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <h3>Обновления</h3>
+              <p>Люмен проверяет новые версии при запуске. Здесь можно проверить вручную.</p>
+            </div>
+            <span class="settings-value" id="appVersion">—</span>
+          </div>
+          <div class="settings-update-row">
+            <button class="ghost-btn" id="checkUpdates" type="button">Проверить обновления</button>
+            <span class="settings-saved" id="updateHint" hidden></span>
+          </div>
+        </section>
+        </div>
+
+        <div class="settings-pane" data-settings-panel="account" hidden>
+          <section class="settings-section">
+            <div class="account-card">
+              <div class="brand-mark account-avatar" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <path d="M20 5.5l3.9 10.6L34.5 20l-10.6 3.9L20 34.5l-3.9-10.6L5.5 20l10.6-3.9L20 5.5z" fill="rgba(255,255,255,.94)"/>
+                  <circle cx="29.6" cy="10.4" r="2.6" fill="rgba(255,255,255,.55)"/>
+                </svg>
+              </div>
+              <div class="account-card-copy">
+                <div class="account-name-line">
+                  <strong id="accountNameDisplay">—</strong>
+                  <span class="verified-badge" id="accountVerified" title="Проверенный аккаунт" hidden>✓</span>
+                </div>
+                <div class="account-meta" id="accountMeta">—</div>
+                <div class="account-role" id="accountRoleBadge"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <div class="settings-heading"><h3>Сменить имя</h3></div>
+            <form class="account-form" id="accountNameForm">
+              <input class="api-input" id="accountNameInput" maxlength="32" placeholder="Новое имя" autocomplete="username">
+              <button class="primary-btn" type="submit">Сохранить имя</button>
+            </form>
+            <p class="settings-hint" id="accountNameHint"></p>
+          </section>
+
+          <section class="settings-section">
+            <div class="settings-heading"><h3>Сменить пароль</h3></div>
+            <form class="account-form" id="accountPasswordForm">
+              <label class="field-label" for="accountOldPassword">Старый пароль</label>
+              <input class="api-input" id="accountOldPassword" type="password" autocomplete="current-password" placeholder="Введи старый пароль">
+              <label class="field-label" for="accountNewPassword">Новый пароль</label>
+              <input class="api-input" id="accountNewPassword" type="password" autocomplete="new-password" placeholder="Придумай новый пароль">
+              <label class="field-label" for="accountRepeatPassword">Повтори новый пароль</label>
+              <input class="api-input" id="accountRepeatPassword" type="password" autocomplete="new-password" placeholder="Ещё раз новый пароль">
+              <button class="primary-btn" type="submit">Сменить пароль</button>
+            </form>
+            <p class="settings-hint" id="accountPasswordHint"></p>
+          </section>
+
+          <section class="settings-section">
+            <div class="settings-heading"><h3>Почта</h3><span class="settings-note">На одну почту — один аккаунт</span></div>
+            <form class="account-form" id="accountEmailForm">
+              <input class="api-input" id="accountEmailInput" type="email" placeholder="name@mail.ru" autocomplete="email">
+              <button class="ghost-btn" type="submit">Сменить почту</button>
+            </form>
+          </section>
+
+          <section class="settings-section">
+            <div class="settings-update-row">
+              <button class="ghost-btn danger" id="accountLogout" type="button">Выйти из аккаунта</button>
+              <button class="ghost-btn danger" id="accountDelete" type="button">Удалить аккаунт</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="settings-pane" data-settings-panel="app" hidden>
+          <section class="settings-section">
+            <div class="settings-heading"><h3>Оформление</h3><span class="settings-note">Как выглядит Люмен</span></div>
+            <label class="field-label" for="appTheme">Тема</label>
+            <select class="api-input" id="appTheme">
+              <option value="dark">Тёмная</option>
+              <option value="midnight">Ночная синяя</option>
+              <option value="light">Светлая</option>
+              <option value="auto">Как в системе</option>
+            </select>
+            <label class="field-label">Акцентный цвет</label>
+            <div class="accent-swatches" id="accentSwatches"></div>
+            <label class="field-label" for="appFontScale">Размер текста <output id="appFontScaleValue">100%</output></label>
+            <input class="range" id="appFontScale" type="range" min="0.8" max="1.5" step="0.05" value="1">
+            <label class="field-label" for="appZoom">Масштаб интерфейса <output id="appZoomValue">100%</output></label>
+            <input class="range" id="appZoom" type="range" min="0.8" max="1.4" step="0.05" value="1">
+            <label class="field-label" for="appBackgroundDim">Затемнение фона <output id="appBackgroundDimValue">35%</output></label>
+            <input class="range" id="appBackgroundDim" type="range" min="0" max="80" step="5" value="35">
+          </section>
+
+          <section class="settings-section">
+            <div class="settings-heading"><h3>Чат и поведение</h3></div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Компактные сообщения</h3><p>Меньше отступов между сообщениями.</p></div>
+              <button class="switch" data-app-toggle="compact" type="button" role="switch" aria-checked="false" aria-label="Компактные сообщения"><span class="switch-knob"></span></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Показывать время</h3><p>Время у каждого сообщения.</p></div>
+              <button class="switch" data-app-toggle="showTimestamps" type="button" role="switch" aria-checked="true" aria-label="Показывать время"><span class="switch-knob"></span></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Показывать аватарки</h3><p>Аватар Люмена рядом с его ответами.</p></div>
+              <button class="switch" data-app-toggle="showAvatars" type="button" role="switch" aria-checked="true" aria-label="Показывать аватарки"><span class="switch-knob"></span></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Отправка по Enter</h3><p>Если выключить — Enter переносит строку, отправка по Ctrl+Enter.</p></div>
+              <button class="switch" data-app-toggle="sendOnEnter" type="button" role="switch" aria-checked="true" aria-label="Отправка по Enter"><span class="switch-knob"></span></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Звук ответа</h3><p>Короткий сигнал, когда Люмен ответил.</p></div>
+              <button class="switch" data-app-toggle="sound" type="button" role="switch" aria-checked="true" aria-label="Звук ответа"><span class="switch-knob"></span></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Анимации</h3><p>Плавные появления и переходы.</p></div>
+              <button class="switch" data-app-toggle="animations" type="button" role="switch" aria-checked="true" aria-label="Анимации"><span class="switch-knob"></span></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Автопрокрутка</h3><p>Прокручивать чат к новому ответу.</p></div>
+              <button class="switch" data-app-toggle="autoScroll" type="button" role="switch" aria-checked="true" aria-label="Автопрокрутка"><span class="switch-knob"></span></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Спрашивать при удалении чата</h3><p>Подтверждение перед удалением.</p></div>
+              <button class="switch" data-app-toggle="confirmDelete" type="button" role="switch" aria-checked="true" aria-label="Спрашивать при удалении чата"><span class="switch-knob"></span></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Перенос строк в коде</h3><p>Длинные строки в блоках кода.</p></div>
+              <button class="switch" data-app-toggle="codeWrap" type="button" role="switch" aria-checked="true" aria-label="Перенос строк в коде"><span class="switch-knob"></span></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-copy"><h3>Поверх всех окон</h3><p>Окно Люмена всегда сверху (в приложении).</p></div>
+              <button class="switch" data-app-toggle="alwaysOnTop" type="button" role="switch" aria-checked="false" aria-label="Поверх всех окон"><span class="switch-knob"></span></button>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <div class="settings-update-row">
+              <button class="ghost-btn danger" id="appResetSettings" type="button">Сбросить настройки приложения</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="settings-footer">
+          <span class="settings-saved" id="settingsSaved" hidden>Сохранено</span>
+          <button class="primary-btn" id="settingsDone" type="button">Готово</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="pluginRunModal" hidden>
+    <div class="modal-backdrop" data-close-runner></div>
+    <div class="modal-panel plugin-run-panel" role="dialog" aria-modal="true" aria-labelledby="pluginRunTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-mark" id="pluginRunIcon">🧩</span>
+          <div>
+            <h2 id="pluginRunTitle">Плагин</h2>
+            <p id="pluginRunMeta">Работает в песочнице: без файлов и сети</p>
+          </div>
+        </div>
+        <button class="icon-btn modal-close" id="pluginRunClose" type="button" aria-label="Закрыть">×</button>
+      </header>
+      <div class="plugin-run-body">
+        <iframe id="pluginRunFrame" title="Плагин" sandbox="allow-scripts"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="pluginCatalogModal" hidden>
+    <div class="modal-backdrop" data-close-catalog></div>
+    <div class="modal-panel plugin-catalog-panel" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-mark">🛍️</span>
+          <div>
+            <h2 id="catalogTitle">Каталог плагинов</h2>
+            <p>Скачай плагин и включи его — он появится в приложении</p>
+          </div>
+        </div>
+        <button class="icon-btn modal-close" id="catalogClose" type="button" aria-label="Закрыть">×</button>
+      </header>
+      <div class="plugin-catalog-body">
+        <div class="catalog-url-row">
+          <input class="studio-name" id="catalogUrl" placeholder="Ссылка на index.json каталога">
+          <button class="ghost-btn" id="catalogReload" type="button">Обновить</button>
+        </div>
+        <div class="catalog-list" id="catalogList"></div>
+        <p class="plugins-hint">Каталог — обычный <code>index.json</code> со списком плагинов. Свой каталог можно положить на GitHub и указать здесь ссылку.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="pluginsModal" hidden>
+    <div class="modal-backdrop" data-close-plugins></div>
+    <div class="modal-panel plugins-panel" role="dialog" aria-modal="true" aria-labelledby="pluginsTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-mark">🧩</span>
+          <div>
+            <h2 id="pluginsTitle">Плагины</h2>
+            <p>Собери свой 2D-интерфейс и оживи его кодом</p>
+          </div>
+        </div>
+        <button class="icon-btn modal-close" id="pluginsClose" type="button" aria-label="Закрыть">×</button>
+      </header>
+
+      <div class="plugins-body">
+        <aside class="plugins-side">
+          <button class="primary-btn plugins-new" id="pluginNew" type="button">Новый плагин</button>
+          <div class="plugin-list" id="pluginList"></div>
+          <p class="plugins-hint">Плагин — это сцена из кнопок, текста и картинок плюс небольшой код. Он работает в песочнице: без доступа к файлам, сети и системе.</p>
+        </aside>
+
+        <section class="plugin-studio" id="pluginStudio" hidden>
+          <div class="studio-toolbar">
+            <input class="studio-name" id="pluginName" maxlength="60" placeholder="Название плагина" aria-label="Название плагина">
+            <input class="studio-meta" id="pluginVersion" maxlength="20" placeholder="1.0.0" aria-label="Версия">
+            <input class="studio-meta" id="pluginAuthor" maxlength="60" placeholder="Автор" aria-label="Автор">
+            <label class="studio-check"><input type="checkbox" id="pluginLauncher"> Кнопка в шапке</label>
+            <button class="ghost-btn" id="pluginSave" type="button">Сохранить</button>
+            <button class="primary-btn" id="pluginRun" type="button">Запустить</button>
+            <button class="ghost-btn" id="pluginStop" type="button" hidden>Остановить</button>
+            <button class="ghost-btn" id="pluginExport" type="button">Экспорт</button>
+            <button class="ghost-btn danger" id="pluginDelete" type="button">Удалить</button>
+          </div>
+          <div class="studio-toolbar studio-toolbar-sub">
+            <button class="ghost-btn" id="pluginImport" type="button">Импорт файла</button>
+            <input type="file" id="pluginImportFile" accept="application/json,.json" hidden>
+            <button class="ghost-btn" id="pluginInstall" type="button">Установить по ссылке</button>
+            <button class="ghost-btn" id="pluginCatalogBtn" type="button">Каталог</button>
+            <button class="ghost-btn" id="pluginPublish" type="button">Опубликовать</button>
+            <span class="studio-note" id="pluginStatus"></span>
+          </div>
+
+          <div class="studio-tabs-bar">
+            <div class="studio-tabs" id="pluginTabs" role="tablist"></div>
+            <button class="ghost-btn" id="pluginAddTab" type="button">+ Вкладка</button>
+          </div>
+          <div class="studio-grid">
+            <div class="studio-scene">
+              <div class="studio-scene-head">
+                <span>Сцена</span>
+                <div class="studio-palette" id="pluginPalette">
+                  <button type="button" data-add="button">Кнопка</button>
+                  <button type="button" data-add="text">Текст</button>
+                  <button type="button" data-add="input">Поле</button>
+                  <button type="button" data-add="panel">Квадрат</button>
+                  <button type="button" data-add="circle">Круг</button>
+                  <button type="button" data-add="image">Картинка</button>
+                  <button type="button" data-add="divider">Линия</button>
+                </div>
+              </div>
+              <div class="studio-canvas-wrap">
+                <div class="studio-canvas" id="pluginCanvas"></div>
+              </div>
+            </div>
+
+            <div class="studio-side">
+              <div class="studio-props" id="pluginProps">
+                <p class="studio-empty">Выбери элемент на сцене</p>
+              </div>
+              <details class="studio-code-box">
+                <summary>Код плагина</summary>
+                <textarea id="pluginCode" spellcheck="false" placeholder="lumen.on('poke', 'click', () => { lumen.setText('status', 'Привет!'); });"></textarea>
+                <p class="studio-code-help"><code>lumen.on(id, 'click', fn)</code>, <code>lumen.setText(id, text)</code>, <code>lumen.getValue(id)</code>, <code>lumen.toast(text)</code>, <code>lumen.send(text)</code>.</p>
+              </details>
+              <details class="studio-code-box studio-app-box">
+                <summary>Изменения приложения</summary>
+                <label class="field-label" for="pluginBackgroundFile">Картинка на фон приложения</label>
+                <div class="studio-app-row">
+                  <input type="file" id="pluginBackgroundFile" accept="image/png,image/jpeg,image/webp">
+                  <button class="ghost-btn" id="pluginBackgroundClear" type="button">Убрать</button>
+                </div>
+                <img id="pluginBackgroundPreview" class="studio-app-preview" alt="" hidden>
+                <label class="field-label" for="pluginModels">Новые модели: <code>id | Название | модель провайдера</code> (по одной в строке)</label>
+                <textarea id="pluginModels" spellcheck="false" placeholder="yoko-ultra | Yoko Ultra | qwen2.5:14b"></textarea>
+                <p class="studio-code-help">Включённый плагин может поменять фон приложения и добавить свои модели в общий список моделей.</p>
+              </details>
+              <div class="studio-safety" id="pluginSafety"></div>
+            </div>
+
+            <div class="studio-preview">
+              <div class="studio-preview-head">
+                <span>Предпросмотр</span>
+                <span class="studio-badge" id="pluginSafeBadge">—</span>
+              </div>
+              <iframe id="pluginPreview" title="Предпросмотр плагина" sandbox="allow-scripts"></iframe>
+              <p class="studio-preview-note">Плагин изолирован: ни файлов, ни сети, ни системы.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="moreModal" hidden>
+    <div class="modal-backdrop" data-close-more></div>
+    <div class="modal-panel more-panel" role="dialog" aria-modal="true" aria-labelledby="moreTitle">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="modal-mark">Л</span>
+          <div>
+            <h2 id="moreTitle">Меню и справка</h2>
+            <p>Что умеет Люмен и как включить нужное</p>
+          </div>
+        </div>
+        <button class="icon-btn modal-close" id="moreClose" type="button" aria-label="Закрыть">×</button>
+      </header>
+
+      <div class="more-tabs" role="tablist">
+        <button class="more-tab active" data-more-tab="help" type="button" role="tab" aria-selected="true">Справка</button>
+        <button class="more-tab" data-more-tab="keys" type="button" role="tab" aria-selected="false">Горячие клавиши</button>
+        <button class="more-tab" data-more-tab="about" type="button" role="tab" aria-selected="false">О программе</button>
+      </div>
+
+      <div class="more-body">
+        <section class="more-panel active" data-more-panel="help">
+          <div class="help-grid">
+            <article class="help-card">
+              <h3>Чаты</h3>
+              <p>Каждый чат помнит свой контекст. «Новый чат» начинает с чистого листа, история остаётся слева.</p>
+              <button class="ghost-btn" type="button" data-more-action="new">Новый чат</button>
+            </article>
+            <article class="help-card">
+              <h3>Характер и шаблоны</h3>
+              <p>В «Мозге Люмена» есть готовые характеры: друг, краткость, наставник, программист, редактор, аналитик. Один клик — и манера общения меняется.</p>
+              <button class="ghost-btn" type="button" data-more-action="brain">Открыть Мозг</button>
+            </article>
+            <article class="help-card">
+              <h3>Память</h3>
+              <p>Факты о тебе: имя, город, привычки. Люмен учитывает их в каждом ответе, если включён переключатель «Учитывать память».</p>
+            </article>
+            <article class="help-card">
+              <h3>Знания: PDF и DOCX</h3>
+              <p>Загрузи документы в «Знания» — Люмен найдёт нужные фрагменты и укажет источник. Сканы без текстового слоя не читаются.</p>
+            </article>
+            <article class="help-card">
+              <h3>Интернет и Википедия</h3>
+              <p>Включи «Доступ к интернету» в настройках ИИ. Люмен сам ищет статью в Википедии по вопросу, а если в сообщении есть ссылка — читает страницу.</p>
+              <button class="ghost-btn" type="button" data-more-action="settings">Настройки ИИ</button>
+            </article>
+            <article class="help-card">
+              <h3>Размышления</h3>
+              <p>Когда режим включён, перед ответом видно, как Люмен думает: план, проверка фактов, структура ответа. Потом черновик сохраняется под ответом.</p>
+            </article>
+            <article class="help-card">
+              <h3>Фото</h3>
+              <p>Прикрепи картинку или скриншот: Люмен опишет, что видно, прочитает текст и ответит по содержимому. До четырёх изображений в сообщении.</p>
+            </article>
+            <article class="help-card">
+              <h3>Модели и обновления</h3>
+              <p>Lumen Yoko 1.3 — флагман, 1.2 — сильная, 1.1 — умнее, 1.0 — быстрая. Ещё можно подключить чужие модели через API key. Приложение само проверяет новые версии при запуске.</p>
+              <button class="ghost-btn" type="button" data-more-action="updates">Проверить обновления</button>
+            </article>
+            <article class="help-card">
+              <h3>Резервные копии и ключи</h3>
+              <p>API-ключи шифруются на этом компьютере. Люмен раз в сутки сохраняет копии чатов, памяти и настроек в папку backups.</p>
+              <button class="ghost-btn" type="button" data-more-action="backup">Создать резервную копию</button>
+            </article>
+            <article class="help-card">
+              <h3>Поддержка</h3>
+              <p>Вопросы и предложения по Люмену пиши на почту <a class="support-link" href="mailto:lumen.support0@gmail.com">lumen.support0@gmail.com</a>.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="more-panel" data-more-panel="keys" hidden>
+          <table class="keys-table">
+            <tbody>
+              <tr><td><kbd>Enter</kbd></td><td>Отправить сообщение</td></tr>
+              <tr><td><kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>Перенос строки</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Закрыть окно или меню</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>Вставить фото из буфера</td></tr>
+              <tr><td>Клик по фото</td><td>Открыть изображение целиком</td></tr>
+              <tr><td>Клик по шаблону</td><td>Сменить характер Люмена</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="more-panel" data-more-panel="about" hidden>
+          <div class="about-block">
+            <div class="about-row"><span>Приложение</span><strong id="appVersionMore">—</strong></div>
+            <div class="about-row"><span>Модели</span><strong>Lumen Yoko 1.3 · 1.2 · 1.1 · 1.0, Lumen Code</strong></div>
+            <div class="about-row"><span>Аккаунт</span><strong id="aboutAccount">—</strong></div>
+            <div class="about-row"><span>Поддержка</span><strong><a class="support-link" href="mailto:lumen.support0@gmail.com">lumen.support0@gmail.com</a></strong></div>
+            <div class="about-row"><span>Данные</span><strong>хранятся только на этом компьютере</strong></div>
+            <div class="about-row"><span>Движок</span><strong>Ollama, локально</strong></div>
+          </div>
+          <div class="about-links">
+            <a class="ghost-btn" href="https://lumen-assistant.github.io/Lumen/" target="_blank" rel="noopener">Сайт Люмена</a>
+            <a class="ghost-btn" href="https://github.com/lumen-assistant/Lumen/releases" target="_blank" rel="noopener">Все версии</a>
+            <button class="ghost-btn" type="button" data-more-action="api">Подключение API</button>
+            <button class="ghost-btn danger" type="button" id="logoutBtn">Выйти из аккаунта</button>
+          </div>
+          <p class="panel-hint">Люмен работает без облака: чаты, память и документы не покидают компьютер, если не включён интернет.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="secret-console" id="secretConsole" hidden>
+    <div class="secret-console-win">
+      <div class="secret-console-bar">
+        <span class="secret-console-title">lumen@secret:~</span>
+        <span class="secret-console-hint">Ctrl+Alt+X</span>
+      </div>
+      <div class="secret-console-out" id="secretConsoleOut"></div>
+      <div class="secret-console-line">
+        <span class="secret-console-prompt">root@lumen:~#</span>
+        <input class="secret-console-input" id="secretConsoleInput" type="text" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js?v=13"></script>
+  <script src="/plugins.js?v=6"></script>
+</body>
+</html>

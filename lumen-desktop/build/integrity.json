@@ -1,0 +1,30 @@
+{
+  "manifest": {
+    "version": "1.7.0",
+    "createdAt": "2026-12-23T19:44:24.820Z",
+    "files": {
+      "app/config.json": "9be8d0e00c70d51087e6d13db62a57de5b1c0d9cac125c510c45a49bd1ab538d",
+      "app/docparse.js": "a33e69e79b3bea375be11b31f298780a2b3a28d0f8f742b78cafc75c5603f71e",
+      "app/server.js": "74ae19882ee923d2eac863f9b386471e751740264f28d9d7c5937a8ffd0fbbd8",
+      "app/static/app.js": "2b1bae8747c2a3f81be4b0740e3037989257300c81eb0421a55ddfdcadb28cf5",
+      "app/static/icon-192.png": "768100f7513ad1fba76b0f461330402b712fac8fa569fc5403c8e3842ece0e58",
+      "app/static/icon-512.png": "7bd0c9d6078f57d6c0773ec5c5cb09f78789213c559bd1a9349fd23c33fd57df",
+      "app/static/index.html": "4e5ff4768f0bd1564ed1c8d1833147bc5cb8a8f99723f3ce67ab52dc9e661dc8",
+      "app/static/manifest.webmanifest": "837e7665ad9322a83e7d477a296db59ca4a23450fb3d4ba408765a1178598b9e",
+      "app/static/plugins.js": "01c2abd9f72a9207ccb22c6edec794874af0fb98b1fa068f3d6942367c27e4de",
+      "app/static/styles.css": "9948567a2c0e6ccfc417962ca9a463713b6f1e5a3bd56a20287b0089e9966873",
+      "build/icon.ico": "7366d95824bb9eb914c58284f28a0d833a6f89f67390e0fb3669a475c82d981b",
+      "build/integrity-public.pem": "d43a490a4ac7fe19fa85bf0b8e2bfdfcd2cd21249f21c174ff073c5111ef8d63",
+      "cloud/package.json": "4e145d0ffbfbcff963f48167b046519f9521c3edf8b3db9e147713d5ba392cf9",
+      "cloud/server.js": "459e2b97896d2cb8aeb4e0e81e7ed7f136007016764b29b4b0d29059278558e3",
+      "main.js": "1c03b978fbb4fbfdf4217c6f2be71d32baf80523fd0839d3243f1fca38808e6e",
+      "pointer.html": "9c944c69ea9d6a43864b99074c3b681805f1e11f581d73e88e4acd8dc9a9e6b8",
+      "preload-chat.js": "f582966b9aedee0f31459a086b5fb709bfb798b6dbb6457c3b23c356e8e7cc03",
+      "preload.js": "7ed5901f6c24c003120e27d99b2849fb4e475d46e5ced080c15e22cdb6dbaed2",
+      "setup.css": "6886d26369b1d54e4ed978cc2c787cf51badaad57daf79b81caaf7c466e57846",
+      "setup.html": "3a6444b7508b425cbf3a257fe9898d2fbd5eecf2fc3a8059f626746a8d6aea60",
+      "setup.js": "8e08999f92a11e45d96557f731fd934971d00b7ed75fd3837bc9e545966300de"
+    }
+  },
+  "signature": "C+1eLY4qy4g1Y0JnBADYei0/EEvWWGHjSdu2tojqMVV1wRWVaEfys/KeXP8dKl4Mg+XIpwiKRCBs+vdSfr93Cg=="
+}

@@ -1,0 +1,52 @@
+{
+  "provider": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "sk-ВАШ_КЛЮЧ",
+    "timeout": 90
+  },
+  "assistant": {
+    "name": "Люмен",
+    "system_prompt": "Ты — Люмен, дружелюбный и точный ИИ-ассистент. Отвечай на языке пользователя, структурируй длинные ответы, используй Markdown. Если не уверен в факте — честно скажи об этом."
+  },
+  "ai": {
+    "reasoning": true,
+    "reasoning_level": "normal",
+    "internet": false,
+    "temperature": 0.7,
+    "use_memory": true
+  },
+  "models": {
+    "lumen-yoko-1-0": {
+      "label": "Lumen Yoko 1.0",
+      "tagline": "Быстрые ответы на каждый день",
+      "provider_model": "qwen2.5:3b",
+      "accent": "#38bdf8"
+    },
+    "lumen-yoko-1-1": {
+      "label": "Lumen Yoko 1.1",
+      "tagline": "Умнее и глубже, для сложных задач",
+      "provider_model": "qwen2.5:7b",
+      "accent": "#a78bfa"
+    },
+    "lumen-yoko-1-2": {
+      "label": "Lumen Yoko 1.2",
+      "tagline": "Самая умная: анализ и длинные рассуждения",
+      "provider_model": "qwen2.5:14b",
+      "accent": "#34d399"
+    },
+    "lumen-code": {
+      "label": "Lumen Code",
+      "tagline": "Код, рефакторинг и отладка",
+      "provider_model": "qwen2.5-coder:3b",
+      "accent": "#fbbf24"
+    },
+    "lumen-vision": {
+      "label": "Люмен Зрение",
+      "tagline": "Понимает фото и скриншоты",
+      "provider_model": "qwen2.5vl:3b",
+      "accent": "#f472b6",
+      "vision": true,
+      "hidden": true
+    }
+  }
+}

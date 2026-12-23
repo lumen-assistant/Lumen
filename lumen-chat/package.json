@@ -1,0 +1,13 @@
+{
+  "name": "lumen-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Люмен — локальный ИИ-чат с выбором моделей и лимитом сообщений",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

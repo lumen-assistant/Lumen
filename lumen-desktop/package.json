@@ -1,0 +1,69 @@
+{
+  "name": "lumen-desktop",
+  "version": "1.7.0",
+  "private": true,
+  "description": "Люмен — локальный ИИ-ассистент для Windows и Linux",
+  "author": "Lumen",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "ru.lumen.chat",
+    "productName": "Lumen",
+    "artifactName": "Lumen-Setup-${version}.${ext}",
+    "asar": false,
+    "compression": "maximum",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "pointer.html",
+      "preload.js",
+      "preload-chat.js",
+      "setup.html",
+      "setup.css",
+      "setup.js",
+      "app/**/*",
+      "cloud/**/*",
+      "build/icon.ico",
+      "build/integrity.json",
+      "build/integrity-public.pem"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "Lumen"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Люмен",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Люмен — первый запуск</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <span class="mark">Л</span>
+      <div class="brand-copy">
+        <h1>Люмен</h1>
+        <p>Первый запуск</p>
+      </div>
+      <span class="version">v1.0.0</span>
+    </header>
+
+    <p class="lead">Подготовим локальный ИИ. Это разовая настройка: около 8 ГБ моделей и несколько минут. Всё останется на этом компьютере.</p>
+
+    <section class="step">
+      <div class="step-head">
+        <span class="num">01</span>
+        <div class="step-title">
+          <h2>Ollama</h2>
+          <p>Движок локальных моделей</p>
+        </div>
+        <span class="status muted" id="ollamaStatus">Проверяю…</span>
+      </div>
+      <p class="step-text" id="ollamaText">Проверяю, запущен ли Ollama.</p>
+      <div class="actions">
+        <button class="btn primary" id="downloadOllama" type="button" hidden>Установить Ollama автоматически</button>
+        <button class="btn ghost" id="manualOllama" type="button" hidden>Скачать вручную</button>
+        <button class="btn ghost" id="recheck" type="button">Проверить снова</button>
+      </div>
+      <div class="progress" id="ollamaProgress" hidden><span id="ollamaProgressBar"></span></div>
+    </section>
+
+    <section class="step">
+      <div class="step-head">
+        <span class="num">02</span>
+        <div class="step-title">
+          <h2>Модели</h2>
+          <p>Скачиваются один раз</p>
+        </div>
+        <span class="status muted" id="modelsStatus">—</span>
+      </div>
+      <div class="model-list" id="modelList"></div>
+      <div class="actions">
+        <button class="btn primary" id="pullModels" type="button" disabled>Скачать модели</button>
+      </div>
+      <pre class="log" id="log" hidden></pre>
+    </section>
+
+    <footer class="setup-footer">
+      <button class="btn start" id="start" type="button" disabled>Открыть Люмена</button>
+      <p id="statusLine">Проверяю окружение…</p>
+    </footer>
+  </main>
+
+  <script src="setup.js"></script>
+</body>
+</html>
+

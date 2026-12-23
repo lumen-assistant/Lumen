@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Курсор Люмена</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  #pointer {
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: none;
+    transform: translate3d(0, 0, 0);
+    transition: transform 40ms linear;
+    will-change: transform;
+  }
+  #pointer.visible { display: block; }
+  #arrow {
+    position: absolute;
+    left: -3px;
+    top: -3px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  }
+  #pulse {
+    position: absolute;
+    left: -22px;
+    top: -22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(124, 108, 255, 0.85);
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  #pointer.clicked #pulse {
+    animation: pulse 520ms ease-out;
+  }
+  #label {
+    position: absolute;
+    left: 22px;
+    top: 26px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #7c6cff, #38bdf8);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+  @keyframes pulse {
+    0% { opacity: 0.9; transform: scale(0.3); }
+    100% { opacity: 0; transform: scale(1.6); }
+  }
+</style>
+</head>
+<body>
+  <div id="pointer">
+    <div id="pulse"></div>
+    <svg id="arrow" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 3L25 15.5L16.2 17.4L20.8 26.2L17.4 27.8L12.9 19.1L6.7 25.3L6 3Z"
+        fill="url(#grad)" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+      <defs>
+        <linearGradient id="grad" x1="6" y1="3" x2="25" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#7c6cff"/>
+          <stop offset="1" stop-color="#38bdf8"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div id="label">Люмен</div>
+  </div>
+  <script>
+    (function () {
+      var root = document.getElementById('pointer');
+      var label = document.getElementById('label');
+
+      window.setPointer = function (x, y, text, pressed) {
+        root.classList.add('visible');
+        root.style.transform = 'translate3d(' + Math.round(x) + 'px, ' + Math.round(y) + 'px, 0)';
+        if (typeof text === 'string' && text) label.textContent = text;
+        if (pressed) {
+          root.classList.remove('clicked');
+          void root.offsetWidth;
+          root.classList.add('clicked');
+        } else {
+          root.classList.remove('clicked');
+        }
+      };
+
+      window.hidePointer = function () {
+        root.classList.remove('visible');
+        root.classList.remove('clicked');
+      };
+
+      window.showPointer = function () {
+        root.classList.add('visible');
+      };
+    })();
+  </script>
+</body>
+</html>
