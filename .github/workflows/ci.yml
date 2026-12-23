@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Проверка синтаксиса
+        run: |
+          node --check lumen-chat/server.js
+          node --check lumen-chat/static/app.js
+          node --check lumen-desktop/main.js
+          node --check lumen-desktop/setup.js
+          node --check lumen-desktop/preload.js
+          node --check lumen-desktop/preload-chat.js
+          node --check lumen-desktop/tools/make-integrity.js
+
+      - name: Проверка синхронизации веб-части с приложением
+        run: |
+          diff -q lumen-chat/server.js lumen-desktop/app/server.js
+          diff -q lumen-chat/docparse.js lumen-desktop/app/docparse.js
+          diff -r lumen-chat/static lumen-desktop/app/static
+
+      - name: Smoke-тест сервера
+        env:
+          LUMEN_DATA_DIR: ${{ runner.temp }}/lumen-data
+          LUMEN_PORT: '8899'
+          LUMEN_HOST: '127.0.0.1'
+        run: |
+          mkdir -p "$LUMEN_DATA_DIR"
+          printf '{"chats":[]}' > "$LUMEN_DATA_DIR/data.json"
+          node lumen-chat/server.js > "$RUNNER_TEMP/lumen-server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS "http://127.0.0.1:8899/" >/dev/null; then break; fi
+            sleep 0.25
+          done
+          curl -fsS "http://127.0.0.1:8899/" >/dev/null
+          curl -fsS "http://127.0.0.1:8899/api/search?q=test" | grep -q results
+          curl -fsS -X POST "http://127.0.0.1:8899/api/backups" -H "Content-Type: application/json" -d '{}' | grep -q backup
+          curl -fsS "http://127.0.0.1:8899/api/backups" | grep -q backups
+          cat "$RUNNER_TEMP/lumen-server.log"
