@@ -1,6 +1,6 @@
 {
   "name": "lumen-desktop",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "private": true,
   "description": "Люмен — локальный ИИ-ассистент для Windows и Linux",
   "author": "Lumen",
