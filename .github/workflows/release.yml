@@ -1,0 +1,107 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Версия без v (например 1.7.0)'
+        required: true
+        type: string
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        shell: bash
+        run: |
+          V="${{ inputs.version }}"
+          [ -z "$V" ] && V="${GITHUB_REF_NAME#v}"
+          V="${V#v}"
+          node -e "const fs=require('fs');const p='lumen-desktop/package.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.version=process.argv[1];fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');" "$V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - shell: bash
+        run: |
+          cp lumen-chat/server.js lumen-chat/docparse.js lumen-desktop/app/
+          mkdir -p lumen-desktop/app/static
+          cp -r lumen-chat/static/. lumen-desktop/app/static/
+      - working-directory: lumen-desktop
+        run: npm ci
+      - working-directory: lumen-desktop
+        run: node tools/make-integrity.js --gen-keys
+      - working-directory: lumen-desktop
+        run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: lumen-desktop/dist/Lumen-Setup-*.exe
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: |
+          V="${{ inputs.version }}"
+          [ -z "$V" ] && V="${GITHUB_REF_NAME#v}"
+          V="${V#v}"
+          node -e "const fs=require('fs');const p='lumen-desktop/package.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.version=process.argv[1];fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');" "$V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - shell: bash
+        run: |
+          cp lumen-chat/server.js lumen-chat/docparse.js lumen-desktop/app/
+          mkdir -p lumen-desktop/app/static
+          cp -r lumen-chat/static/. lumen-desktop/app/static/
+      - working-directory: lumen-desktop
+        run: npm ci
+      - working-directory: lumen-desktop
+        run: node tools/make-integrity.js --gen-keys
+      - working-directory: lumen-desktop
+        run: |
+          npx electron-builder --linux AppImage --x64 --config.directories.output=dist-linux
+          ls -la dist-linux
+      - working-directory: lumen-desktop
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          FILE="$(find dist-linux -maxdepth 1 -name '*.AppImage' | head -1)"
+          test -n "$FILE"
+          cp "$FILE" "dist-linux/Lumen-${VERSION}-x86_64.AppImage"
+          ls -la dist-linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-appimage
+          path: lumen-desktop/dist-linux/Lumen-*-x86_64.AppImage
+          if-no-files-found: error
+
+  release:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - run: find dist -type f -maxdepth 3 -print
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.windows.outputs.version }}
+          name: Люмен ${{ needs.windows.outputs.version }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/windows-installer/Lumen-Setup-*.exe
+            dist/linux-appimage/Lumen-*-x86_64.AppImage
