@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Люмен — локальный ИИ для Windows и Linux</title>
-  <meta name="description" content="Люмен — бесплатный локальный ИИ-ассистент для Windows и Linux. Память, база знаний, пять моделей, плагины, API разных компаний и автообновление. Скачать установщик или AppImage.">
+  <meta name="description" content="Люмен — бесплатный локальный ИИ-ассистент для Windows и Linux. Память, база знаний, 12 моделей, плагины, API разных компаний и автообновление. Скачать установщик или AppImage.">
   <meta name="theme-color" content="#06070c">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Люмен — локальный ИИ для Windows и Linux">
   <meta property="og:description" content="Помнит тебя, читает твои документы и работает офлайн. Бесплатно, с локальным аккаунтом и без подписок.">
-  <meta property="og:image" content="assets/lumen-welcome.jpg">
+  <meta property="og:image" content="lumen-welcome.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2354d6e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Segoe UI,Arial' font-size='34' font-weight='700' text-anchor='middle' fill='%23090a10'%3E%D0%9B%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -50,12 +50,12 @@
           <p class="lead">Люмен помнит тебя, читает документы, понимает фото и отвечает без облака и подписки. Аккаунт хранится только на твоём компьютере — под Windows и Linux.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-large" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.0/Lumen-Setup-1.7.0.exe" download>
+            <a class="btn btn-primary btn-large" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.1/Lumen-Setup-1.7.1.exe" download>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Скачать для Windows
               <span class="btn-sub">EXE · 116 МБ</span>
             </a>
-            <a class="btn btn-ghost" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.0/Lumen-1.7.0-x86_64.AppImage" download>
+            <a class="btn btn-ghost" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.1/Lumen-1.7.1-x86_64.AppImage" download>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Скачать для Linux
               <span class="btn-sub">AppImage · 111 МБ</span>
@@ -72,7 +72,7 @@
               <span class="dot"></span><span class="dot"></span><span class="dot"></span>
               <span class="app-url">127.0.0.1:8777</span>
             </div>
-            <img src="assets/lumen-welcome.jpg" alt="Интерфейс Люмена: список чатов, выбор модели, подсказки и поле ввода" width="1400" height="900">
+            <img src="lumen-welcome.jpg" alt="Интерфейс Люмена: список чатов, выбор модели, подсказки и поле ввода" width="1400" height="900">
           </div>
           <div class="float-chip chip-a"><strong>Память</strong><span>знает контекст</span></div>
           <div class="float-chip chip-b"><span class="chip-dot"></span>Работает офлайн</div>
@@ -92,7 +92,7 @@
     <section class="proof" aria-label="Коротко о приложении">
       <div class="container proof-grid">
         <div><strong>0 ₽</strong><span>без подписок</span></div>
-        <div><strong>5</strong><span>моделей на выбор</span></div>
+        <div><strong>12</strong><span>моделей на выбор</span></div>
         <div><strong>500</strong><span>сообщений в минуту</span></div>
         <div><strong>0</strong><span>запросов в облако</span></div>
 
@@ -104,7 +104,7 @@
         <div class="section-head reveal">
           <p class="kicker">Возможности</p>
           <h2>Не просто чат. Личный ассистент.</h2>
-          <p>Память, документы, пять моделей, плагины и гибкие настройки — в одном приложении. Аккаунт локальный, без телеметрии и облачных биллингов.</p>
+          <p>Память, документы, 12 моделей, плагины и гибкие настройки — в одном приложении. Аккаунт локальный, без телеметрии и облачных биллингов.</p>
 
         </div>
 
@@ -152,16 +152,23 @@
 
           <article class="feature reveal">
             <span class="feature-num">03</span>
-            <h3>Пять моделей</h3>
-            <p>Линейка Lumen Yoko выросла до 1.3: флагман сочетает глубокий разбор, аккуратные выводы и уверенную работу с длинными задачами. Lumen Code отвечает за код и отладку. Переключаются в один клик.</p>
+            <h3>12 моделей</h3>
+            <p>Линейка Lumen Yoko выросла до 2.0: одиннадцать версий от быстрой 1.0 до абсолютного флагмана 2.0 с глубоким разбором. Lumen Code отвечает за код и отладку. Переключаются в один клик.</p>
             <ul class="model-list">
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 2.0</strong><span>абсолютный флагман Lumen</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.9</strong><span>топовая: глубокий разбор и самопроверка</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.8</strong><span>премиум: максимальная точность и структура</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.7</strong><span>экспертная: глубокие рассуждения и проверка</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.6</strong><span>продвинутая: сложные задачи и длинные ответы</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.5</strong><span>глубже анализирует и меньше ошибается</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.4</strong><span>точнее и внимательнее к деталям</span></div></li>
               <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.3</strong><span>флагман: глубокая аналитика и чёткие выводы</span></div></li>
-              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.0</strong><span>быстро, на каждый день</span></div></li>
-              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.1</strong><span>умнее, для сложных задач</span></div></li>
-              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.2</strong><span>сильная, длинные рассуждения</span></div></li>
-              <li><span class="model-dot"></span><div><strong>Lumen Code</strong><span>код и отладка</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.2</strong><span>самая умная: анализ и длинные рассуждения</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.1</strong><span>умнее и глубже, для сложных задач</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Yoko 1.0</strong><span>быстрые ответы на каждый день</span></div></li>
+              <li><span class="model-dot"></span><div><strong>Lumen Code</strong><span>код, рефакторинг и отладка</span></div></li>
             </ul>
-            <p class="model-note">Все модели работают локально. 1.1, 1.2 и 1.3 крупнее и скачиваются в Ollama отдельно — команды есть в разделе «Вопросы». Фото и скриншоты понимает отдельная модель зрения — она включается сама, когда прикрепляешь картинку.</p>
+            <p class="model-note">Все модели работают локально. 1.1 использует qwen2.5:7b, 1.2–2.0 — qwen2.5:14b и скачиваются в Ollama отдельно — команды есть в разделе «Вопросы». Фото и скриншоты понимает отдельная модель зрения — она включается сама, когда прикрепляешь картинку.</p>
           </article>
 
 
@@ -188,7 +195,7 @@
             <h3>Понимает фото</h3>
             <p>Прикрепи фотографию или скриншот — Люмен рассмотрит изображение и ответит по нему.</p>
             <figure class="photo-demo">
-              <img src="assets/lumen-mobile.png" alt="Чат Люмена с прикреплённым фото" width="390" height="844">
+              <img src="lumen-mobile.png" alt="Чат Люмена с прикреплённым фото" width="390" height="844">
             </figure>
           </article>
         </div>
@@ -207,7 +214,7 @@
           </ul>
         </div>
         <figure class="brain-shot">
-          <img src="assets/lumen-brain.jpg?v=2" alt="Панель «Мозг Люмена» с вкладками Характер, Память и Знания" width="800" height="700" decoding="async">
+          <img src="lumen-brain.jpg?v=2" alt="Панель «Мозг Люмена» с вкладками Характер, Память и Знания" width="800" height="700" decoding="async">
           <figcaption>Панель «Мозг Люмена»: три вкладки, всё локально</figcaption>
         </figure>
       </div>
@@ -264,7 +271,7 @@
             <strong>Автообновление на Windows и Linux</strong>
             <p>При запуске Люмен сам проверяет новые версии. На Windows скачивает установщик, на Linux — новый AppImage, затем перезапускается. Заходить на сайт каждый раз не нужно.</p>
           </div>
-          <span class="update-version">Версия 1.7.0</span>
+          <span class="update-version">Версия 1.7.1</span>
         </div>
 
         <div class="feature-grid">
@@ -280,8 +287,8 @@
           </article>
           <article class="feature reveal">
             <span class="feature-num">08</span>
-            <h3>Облачные аккаунты и роли</h3>
-            <p>Имя, почта и пароль уникальны во всём мире. У Lumen — галочка и админка: поиск игрока по имени, роли, модераторы, бан навсегда или на срок.</p>
+            <h3>Управление компьютером</h3>
+            <p>С твоего разрешения Люмен покажет папку, прочитает или создаст файл, скопирует, переместит, удалит его или выполнит команду PowerShell. Каждое действие — только после кнопки «Разрешить».</p>
           </article>
           <article class="feature reveal">
             <span class="feature-num">09</span>
@@ -290,8 +297,8 @@
           </article>
           <article class="feature feature-wide reveal">
             <span class="feature-num">10</span>
-            <h3>Админка: поиск игрока и действия</h3>
-            <p>В админ-панели есть строка поиска по имени или почте: нашёл игрока — сразу выдал или снял галочку, сделал модератором или админом, забанил навсегда или на срок. С подключённым облаком список общий для всех компьютеров.</p>
+            <h3>Меню из трёх полосок</h3>
+            <p>В приложении справа сверху есть кнопка с тремя полосками: справка, горячие клавиши, версия, ссылки на сайт и релизы, а также быстрый переход к характеру, настройкам ИИ и подключению API.</p>
           </article>
         </div>
       </div>
@@ -318,9 +325,9 @@
                 <span class="step-num">01</span>
                 <div>
                   <h3>Скачай установщик</h3>
-                  <p>Один файл Lumen-Setup-1.7.0.exe на 116 МБ. Node.js и настройка сервера не нужны.</p>
+                  <p>Один файл Lumen-Setup-1.7.1.exe на 116 МБ. Node.js и настройка сервера не нужны.</p>
                   <div class="step-links">
-                    <a href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.0/Lumen-Setup-1.7.0.exe" download>Lumen-Setup-1.7.0.exe</a>
+                    <a href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.1/Lumen-Setup-1.7.1.exe" download>Lumen-Setup-1.7.1.exe</a>
                   </div>
                 </div>
               </li>
@@ -352,9 +359,9 @@
                 <span class="step-num">01</span>
                 <div>
                   <h3>Скачай AppImage</h3>
-                  <p>Файл Lumen-1.7.0-x86_64.AppImage на 111 МБ. Работает в Ubuntu, Fedora, Debian, Arch и других дистрибутивах.</p>
+                  <p>Файл Lumen-1.7.1-x86_64.AppImage на 111 МБ. Работает в Ubuntu, Fedora, Debian, Arch и других дистрибутивах.</p>
                   <div class="step-links">
-                    <a href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.0/Lumen-1.7.0-x86_64.AppImage" download>Lumen-1.7.0-x86_64.AppImage</a>
+                    <a href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.1/Lumen-1.7.1-x86_64.AppImage" download>Lumen-1.7.1-x86_64.AppImage</a>
                   </div>
                 </div>
               </li>
@@ -363,7 +370,7 @@
                 <div>
                   <h3>Сделай файл исполняемым</h3>
                   <p>Открой терминал в папке загрузок и выполни команду.</p>
-                  <code class="inline-code">chmod +x Lumen-1.7.0-x86_64.AppImage</code>
+                  <code class="inline-code">chmod +x Lumen-1.7.1-x86_64.AppImage</code>
                 </div>
               </li>
               <li>
@@ -379,7 +386,7 @@
                 <div>
                   <h3>Запусти Люмена</h3>
                   <p>Двойной клик по AppImage или команда ниже. При первом запуске скачаются модели — около 8 ГБ.</p>
-                  <code class="inline-code">./Lumen-1.7.0-x86_64.AppImage</code>
+                  <code class="inline-code">./Lumen-1.7.1-x86_64.AppImage</code>
                 </div>
               </li>
             </ol>
@@ -424,7 +431,7 @@
             <li><strong>Данные</strong><span>Чаты, память и документы лежат в ~/.config/Lumen и не уходят в сеть.</span></li>
           </ul>
           <div class="hero-actions linux-actions">
-            <a class="btn btn-primary" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.0/Lumen-1.7.0-x86_64.AppImage" download>
+            <a class="btn btn-primary" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.1/Lumen-1.7.1-x86_64.AppImage" download>
               Скачать для Linux
               <span class="btn-sub">AppImage · 111 МБ</span>
             </a>
@@ -435,7 +442,7 @@
         <div class="terminal reveal" aria-label="Команды для установки на Linux">
           <div class="terminal-top"><span></span><span></span><span></span><em>bash</em></div>
           <pre><code><span class="t-comment"># 1. Сделать AppImage исполняемым</span>
-chmod +x Lumen-1.7.0-x86_64.AppImage
+chmod +x Lumen-1.7.1-x86_64.AppImage
 
 <span class="t-comment"># 2. Поставить Ollama</span>
 curl -fsSL https://ollama.com/install.sh | sh
@@ -444,14 +451,14 @@ curl -fsSL https://ollama.com/install.sh | sh
 sudo apt install libfuse2
 
 <span class="t-comment"># 4. Запуск</span>
-./Lumen-1.7.0-x86_64.AppImage</code></pre>
+./Lumen-1.7.1-x86_64.AppImage</code></pre>
         </div>
       </div>
     </section>
     <section class="download" id="download">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">Версия 1.7.0</p>
+          <p class="kicker">Версия 1.7.1</p>
           <h2>Скачай Люмена</h2>
           <p>Выбери свою систему. Модели скачиваются при первом запуске — это около 8 ГБ.</p>
         </div>
@@ -463,14 +470,14 @@ sudo apt install libfuse2
               <h3>Windows 10/11</h3>
             </div>
             <p class="download-desc">Установщик с автообновлением: приложение само проверяет новые версии, скачивает их и предлагает обновиться.</p>
-            <a class="btn btn-primary btn-large" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.0/Lumen-Setup-1.7.0.exe" download>
+            <a class="btn btn-primary btn-large" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.1/Lumen-Setup-1.7.1.exe" download>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Скачать для Windows
               <span class="btn-sub">EXE · 116 МБ</span>
             </a>
             <div class="hash-row">
               <span>SHA-256</span>
-              <code data-hash="F0CC31E9A552F6C3750E7A86FA014233EAD7FC98C89FCBF7F47D853D9FBC31DB">F0CC31E9…BC31DB</code>
+              <code data-hash="08C22A44E9CF179DED73865C6BE3EAC79CE77D180C3E82B98EE02F7A4CDF1FDE">08C22A44…DF1FDE</code>
               <button type="button">Копировать</button>
             </div>
             <p class="download-note">Пароля нет. Запусти установщик и следуй подсказкам.</p>
@@ -482,17 +489,17 @@ sudo apt install libfuse2
               <h3>Linux x86-64</h3>
             </div>
             <p class="download-desc">AppImage: один файл, без установки и без root. Обновляется сам — скачивает новый AppImage, заменяет файл и перезапускается.</p>
-            <a class="btn btn-ghost btn-large" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.0/Lumen-1.7.0-x86_64.AppImage" download>
+            <a class="btn btn-ghost btn-large" href="https://github.com/lumen-assistant/Lumen/releases/download/v1.7.1/Lumen-1.7.1-x86_64.AppImage" download>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Скачать для Linux
               <span class="btn-sub">AppImage · 111 МБ</span>
             </a>
             <div class="hash-row">
               <span>SHA-256</span>
-              <code data-hash="966F1C1A8B56C3FE35EF63F6D830C590DEC90C49B9F8CD90C573FD8D3946D4D3">966F1C1A…46D4D3</code>
+              <code data-hash="7AC3EFB6E68E08FA75693F9C8103E47A2156B89D7068BD4E8B469D01B9633AD8">7AC3EFB6…633AD8</code>
               <button type="button">Копировать</button>
             </div>
-            <p class="download-note">Сделай файл исполняемым: <code>chmod +x Lumen-1.7.0-x86_64.AppImage</code>.</p>
+            <p class="download-note">Сделай файл исполняемым: <code>chmod +x Lumen-1.7.1-x86_64.AppImage</code>.</p>
           </article>
         </div>
       </div>
@@ -588,7 +595,7 @@ sudo apt install libfuse2
           </details>
           <details>
             <summary>Есть ли версия для Linux?<span></span></summary>
-            <p>Да, и она полноценная: тот же интерфейс, память, база знаний и настройки ИИ. Скачай AppImage для x86-64, выполни <code>chmod +x Lumen-1.7.0-x86_64.AppImage</code> и запусти файл. Ollama ставится одной командой <code>curl -fsSL https://ollama.com/install.sh | sh</code>. Если AppImage не стартует, поставь FUSE 2: <code>sudo apt install libfuse2</code>.</p>
+            <p>Да, и она полноценная: тот же интерфейс, память, база знаний и настройки ИИ. Скачай AppImage для x86-64, выполни <code>chmod +x Lumen-1.7.1-x86_64.AppImage</code> и запусти файл. Ollama ставится одной командой <code>curl -fsSL https://ollama.com/install.sh | sh</code>. Если AppImage не стартует, поставь FUSE 2: <code>sudo apt install libfuse2</code>.</p>
           </details>
           <details>
             <summary>Куда уходят мои данные?<span></span></summary>
@@ -596,7 +603,7 @@ sudo apt install libfuse2
           </details>
           <details>
             <summary>Какая модель используется?<span></span></summary>
-            <p>Пять моделей на выбор: <strong>Lumen Yoko 1.0</strong> (Qwen2.5 3B), <strong>1.1</strong> (Qwen2.5 7B), <strong>1.2</strong> (Qwen2.5 14B) и флагманская <strong>Lumen Yoko 1.3</strong> (Qwen2.5 14B с настройками для глубокого разбора), а также <strong>Lumen Code</strong> (Qwen2.5 Coder 3B). Фото и скриншоты понимает Qwen2.5-VL 3B, поиск по документам — bge-m3. Базовые модели занимают около 8 ГБ; 1.1 скачивается отдельно: <code>ollama pull qwen2.5:7b</code>, а 1.2 и 1.3 используют <code>ollama pull qwen2.5:14b</code>. На 8–16 ГБ памяти крупные модели отвечают медленнее. Модели можно заменить через <code>config.json</code>.</p>
+            <p>12 моделей на выбор: <strong>Lumen Yoko 1.0</strong> (Qwen2.5 3B), <strong>1.1</strong> (Qwen2.5 7B), линейка <strong>1.2–2.0</strong> на Qwen2.5 14B (2.0 — абсолютный флагман), а также <strong>Lumen Code</strong> (Qwen2.5 Coder 3B). Фото и скриншоты понимает Qwen2.5-VL 3B, поиск по документам — bge-m3. Базовые модели занимают около 8 ГБ; 1.1 скачивается отдельно: <code>ollama pull qwen2.5:7b</code>, а 1.2–2.0 используют <code>ollama pull qwen2.5:14b</code>. На 8–16 ГБ памяти крупные модели отвечают медленнее. Модели можно заменить через <code>config.json</code>.</p>
           </details>
           <details>
             <summary>Можно подключить OpenAI или другой API?<span></span></summary>
