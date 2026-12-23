@@ -1,0 +1,29 @@
+name: Import source
+
+on:
+  push:
+    paths:
+      - 'lumen-source-1.7.0.zip'
+      - '.github/workflows/import-source2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract source
+        run: |
+          unzip -o lumen-source-1.7.0.zip -d .
+          git rm -q lumen-source-1.7.0.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lumen-desktop lumen-chat
+          git commit -m "Добавить исходники Люмена 1.7.0" || true
+          git push
