@@ -146,6 +146,7 @@ const els = {
 const state = {
   models: [],
   modelId: null,
+  modelGroupsOpen: {},
   chats: [],
   searchQuery: '',
   searchResults: null,
@@ -485,38 +486,111 @@ function syncModelButton() {
   els.modelBtn.title = model.tagline || model.label;
 }
 
+function modelGroupKey(model) {
+  const id = String((model && model.id) || '').toLowerCase();
+  const label = String((model && model.label) || '');
+  if (id.startsWith('lumen-vornes') || /^lumen\s+vornes/i.test(label)) return 'vornes';
+  if (id.startsWith('lumen-yoko') || /^lumen\s+yoko/i.test(label)) return 'yoko';
+  return 'other';
+}
+
+function modelVersionScore(model) {
+  const match = /yoko\D*(\d+)[.\-](\d+)/i.exec(String((model && (model.id || model.label)) || ''));
+  if (!match) return 0;
+  return Number(match[1]) * 100 + Number(match[2]);
+}
+
+function createModelOption(model) {
+  const option = document.createElement('button');
+  option.type = 'button';
+  option.className = `model-option${model.id === state.modelId ? ' active' : ''}`;
+  option.setAttribute('role', 'option');
+  option.setAttribute('aria-selected', String(model.id === state.modelId));
+
+  const dot = document.createElement('span');
+  dot.className = 'model-dot';
+  dot.style.setProperty('--dot', safeColor(model.accent));
+
+  const copy = document.createElement('span');
+  copy.className = 'model-copy';
+  const label = document.createElement('span');
+  label.className = 'model-label';
+  label.textContent = model.label;
+  const tagline = document.createElement('span');
+  tagline.className = 'model-tagline';
+  tagline.textContent = model.tagline || '';
+  copy.append(label, tagline);
+
+  const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  check.setAttribute('viewBox', '0 0 24 24');
+  check.setAttribute('fill', 'none');
+  check.classList.add('check');
+  check.innerHTML = '<path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+
+  option.append(dot, copy, check);
+  option.addEventListener('click', () => selectModel(model.id));
+  return option;
+}
+
 function renderModels() {
   els.modelMenu.innerHTML = '';
+  const groups = new Map();
   for (const model of state.models) {
-    const option = document.createElement('button');
-    option.type = 'button';
-    option.className = `model-option${model.id === state.modelId ? ' active' : ''}`;
-    option.setAttribute('role', 'option');
-    option.setAttribute('aria-selected', String(model.id === state.modelId));
+    const key = modelGroupKey(model);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(model);
+  }
+  const groupDefs = [
+    { key: 'yoko', title: 'Yoko' },
+    { key: 'vornes', title: 'Vornes' },
+    { key: 'other', title: 'Другие' },
+  ];
+  for (const { key, title } of groupDefs) {
+    const list = groups.get(key);
+    if (!list || !list.length) continue;
+    if (key === 'yoko') list.sort((a, b) => modelVersionScore(b) - modelVersionScore(a));
 
-    const dot = document.createElement('span');
-    dot.className = 'model-dot';
-    dot.style.setProperty('--dot', safeColor(model.accent));
+    const open = Boolean(state.modelGroupsOpen[key]);
+    const group = document.createElement('div');
+    group.className = `model-group${open ? ' open' : ''}`;
+    group.dataset.group = key;
 
-    const copy = document.createElement('span');
-    copy.className = 'model-copy';
-    const label = document.createElement('span');
-    label.className = 'model-label';
-    label.textContent = model.label;
-    const tagline = document.createElement('span');
-    tagline.className = 'model-tagline';
-    tagline.textContent = model.tagline || '';
-    copy.append(label, tagline);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'model-group-toggle';
+    if (list.some((model) => model.id === state.modelId)) toggle.classList.add('has-active');
+    toggle.setAttribute('aria-expanded', String(open));
 
-    const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    check.setAttribute('viewBox', '0 0 24 24');
-    check.setAttribute('fill', 'none');
-    check.classList.add('check');
-    check.innerHTML = '<path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    chevron.setAttribute('viewBox', '0 0 24 24');
+    chevron.setAttribute('fill', 'none');
+    chevron.classList.add('model-group-chevron');
+    chevron.innerHTML = '<path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
 
-    option.append(dot, copy, check);
-    option.addEventListener('click', () => selectModel(model.id));
-    els.modelMenu.appendChild(option);
+    const name = document.createElement('span');
+    name.className = 'model-group-title';
+    name.textContent = title;
+
+    const count = document.createElement('span');
+    count.className = 'model-group-count';
+    count.textContent = String(list.length);
+
+    toggle.append(chevron, name, count);
+    const items = document.createElement('div');
+    items.className = 'model-group-items';
+    items.hidden = !open;
+    for (const model of list) items.appendChild(createModelOption(model));
+
+    toggle.addEventListener('click', () => {
+      const next = !state.modelGroupsOpen[key];
+      state.modelGroupsOpen[key] = next;
+      group.classList.toggle('open', next);
+      toggle.setAttribute('aria-expanded', String(next));
+      items.hidden = !next;
+    });
+
+    group.append(toggle, items);
+    els.modelMenu.appendChild(group);
   }
   syncModelButton();
 }
